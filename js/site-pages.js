@@ -1,15 +1,15 @@
-/* MT5 White Label page (/mt5-white-label/) — page-scoped interactions.
+/* Site pages (all pages built from the content docs) — shared interactions.
  *
- * The homepage is a Next.js export whose header, menus, buttons and accordions are driven by
- * React + GSAP and hydrated from the homepage's own RSC payload. That runtime cannot be reused
- * on another route without re-rendering the homepage, so this small dependency-free script
- * reproduces the same behaviour on the same markup and CSS classes:
+ * The original template is a Next.js export whose header, menus, buttons and accordions are
+ * driven by React + GSAP and hydrated from that page's own RSC payload, so the runtime cannot be
+ * reused for other pages. This small dependency-free script reproduces the same behaviour on the
+ * same markup and CSS classes:
  *   - scroll reveal of [data-ns-animate] blocks
  *   - icon-slide hover state on buttons ([data-btn-icon-slide] -> data-icon-state)
- *   - desktop "All pages" mega menu (.mega-menu.active / .nav-item.active)
- *   - mobile sidebar navigation + "All pages" sub-panel
- *   - FAQ accordion (single item open, like the homepage)
- * Loaded only by mt5-white-label/index.html.
+ *   - desktop mega menus (.mega-menu.active / .nav-item.active), one open at a time
+ *   - mobile sidebar navigation + one sub-panel per menu group
+ *   - FAQ accordion (single item open, like the template)
+ * Loaded only by the generated pages (not by the original template files).
  */
 (function () {
   'use strict';
@@ -47,62 +47,70 @@
     });
   }
 
-  /* ---------- Desktop mega menu ---------- */
+  /* ---------- Desktop mega menus (one open at a time) ---------- */
   function initMegaMenu() {
-    var item = document.querySelector('.nav-item[data-menu]');
-    if (!item) return;
-    var menu = document.getElementById(item.getAttribute('data-menu'));
-    var trigger = item.querySelector('a');
-    if (!menu || !trigger) return;
-    var closeTimer;
-    trigger.setAttribute('role', 'button');
-    trigger.setAttribute('aria-haspopup', 'true');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-controls', menu.id);
-
-    function open() {
-      clearTimeout(closeTimer);
-      item.classList.add('active', 'menu-active');
-      menu.classList.add('active');
-      trigger.setAttribute('aria-expanded', 'true');
-    }
-    function close() {
-      item.classList.remove('active', 'menu-active');
-      menu.classList.remove('active');
+    var menus = [];
+    function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.close(); }); }
+    document.querySelectorAll('.nav-item[data-menu]').forEach(function (item) {
+      var menu = document.getElementById(item.getAttribute('data-menu'));
+      var trigger = item.querySelector('button, a');
+      if (!menu || !trigger) return;
+      var closeTimer;
+      if (trigger.tagName === 'A') trigger.setAttribute('role', 'button');
+      trigger.setAttribute('aria-haspopup', 'true');
       trigger.setAttribute('aria-expanded', 'false');
-    }
-    function closeSoon() { clearTimeout(closeTimer); closeTimer = setTimeout(close, 150); }
-
-    item.addEventListener('mouseenter', open);
-    item.addEventListener('mouseleave', closeSoon);
-    menu.addEventListener('mouseenter', open);
-    menu.addEventListener('mouseleave', closeSoon);
-    trigger.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (menu.classList.contains('active')) close(); else open();
+      trigger.setAttribute('aria-controls', menu.id);
+      var api = {
+        open: function () {
+          clearTimeout(closeTimer);
+          closeAll(api);
+          item.classList.add('active', 'menu-active');
+          menu.classList.add('active');
+          trigger.setAttribute('aria-expanded', 'true');
+        },
+        close: function () {
+          clearTimeout(closeTimer);
+          item.classList.remove('active', 'menu-active');
+          menu.classList.remove('active');
+          trigger.setAttribute('aria-expanded', 'false');
+        },
+        isOpen: function () { return menu.classList.contains('active'); },
+        contains: function (el) { return item.contains(el) || menu.contains(el); },
+        trigger: trigger
+      };
+      function closeSoon() { clearTimeout(closeTimer); closeTimer = setTimeout(api.close, 150); }
+      item.addEventListener('mouseenter', api.open);
+      item.addEventListener('mouseleave', closeSoon);
+      menu.addEventListener('mouseenter', api.open);
+      menu.addEventListener('mouseleave', closeSoon);
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (api.isOpen()) api.close(); else api.open();
+      });
+      menu.addEventListener('focusin', api.open);
+      menu.addEventListener('focusout', function (e) {
+        if (!menu.contains(e.relatedTarget) && e.relatedTarget !== trigger) closeSoon();
+      });
+      menus.push(api);
     });
-    menu.addEventListener('focusin', open);
-    menu.addEventListener('focusout', function (e) {
-      if (!menu.contains(e.relatedTarget) && e.relatedTarget !== trigger) closeSoon();
-    });
+    if (!menus.length) return;
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menu.classList.contains('active')) { close(); trigger.focus(); }
+      if (e.key !== 'Escape') return;
+      menus.forEach(function (m) { if (m.isOpen()) { m.close(); m.trigger.focus(); } });
     });
     document.addEventListener('click', function (e) {
-      if (!item.contains(e.target) && !menu.contains(e.target)) close();
+      menus.forEach(function (m) { if (!m.contains(e.target)) m.close(); });
     });
   }
 
-  /* ---------- Mobile navigation ---------- */
+  /* ---------- Mobile navigation (sidebar + one sub-panel per menu group) ---------- */
   function initMobileNav() {
     var sidebar = document.getElementById('mobile-nav-sidebar');
     var backdrop = document.querySelector('.mobile-nav-backdrop');
     var openBtn = document.querySelector('.nav-hamburger');
     if (!sidebar || !backdrop || !openBtn) return;
     var closeBtn = sidebar.querySelector('.nav-hamburger-close');
-    var panel = sidebar.querySelector('.mobile-nav-panel');
-    var megaBtn = sidebar.querySelector('.mobile-nav-mega');
-    var backBtn = sidebar.querySelector('.mobile-nav-back');
+    var activePanel = null, activeBtn = null;
     openBtn.setAttribute('aria-controls', sidebar.id);
     openBtn.setAttribute('aria-expanded', 'false');
     sidebar.setAttribute('inert', '');
@@ -117,15 +125,20 @@
       });
     }
     function isOpen() { return sidebar.classList.contains('mt5wl-open'); }
-    function openPanel() {
+    function openPanel(btn) {
+      var panel = sidebar.querySelector('.mobile-nav-panel[data-panel="' + btn.getAttribute('data-mega') + '"]');
       if (!panel) return;
+      activePanel = panel; activeBtn = btn;
       panel.classList.add('mt5wl-open');
-      focusLater(backBtn);
+      btn.setAttribute('aria-expanded', 'true');
+      focusLater(panel.querySelector('.mobile-nav-back'));
     }
-    function closePanel() {
-      if (!panel) return;
-      panel.classList.remove('mt5wl-open');
-      if (megaBtn) megaBtn.focus();
+    function closePanel(restoreFocus) {
+      if (!activePanel) return;
+      activePanel.classList.remove('mt5wl-open');
+      activeBtn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus !== false) activeBtn.focus();
+      activePanel = activeBtn = null;
     }
     function open() {
       sidebar.removeAttribute('inert');
@@ -137,9 +150,7 @@
       focusLater(closeBtn);
     }
     function close() {
-      if (panel && panel.classList.contains('mt5wl-open')) {
-        panel.classList.remove('mt5wl-open');
-      }
+      closePanel(false);
       sidebar.classList.remove('mt5wl-open');
       sidebar.setAttribute('aria-hidden', 'true');
       sidebar.setAttribute('inert', '');
@@ -152,12 +163,17 @@
     openBtn.addEventListener('click', open);
     backdrop.addEventListener('click', close);
     if (closeBtn) closeBtn.addEventListener('click', close);
-    if (megaBtn) megaBtn.addEventListener('click', openPanel);
-    if (backBtn) backBtn.addEventListener('click', closePanel);
+    sidebar.querySelectorAll('.mobile-nav-mega').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function () { openPanel(btn); });
+    });
+    sidebar.querySelectorAll('.mobile-nav-back').forEach(function (btn) {
+      btn.addEventListener('click', function () { closePanel(); });
+    });
     sidebar.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { if (isOpen()) close(); }); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || !isOpen()) return;
-      if (panel && panel.classList.contains('mt5wl-open')) closePanel(); else close();
+      if (activePanel) closePanel(); else close();
     });
     window.addEventListener('resize', function () { if (isOpen() && window.innerWidth >= 1280) close(); });
   }

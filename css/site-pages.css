@@ -1,5 +1,5 @@
-/* MT5 White Label page (/mt5-white-label/) — page-scoped styles.
- * Loaded only by mt5-white-label/index.html. Every selector is prefixed with .mt5wl-* or
+/* Site pages (generated from the content docs) — scoped styles.
+ * Loaded only by the generated pages. Every selector is prefixed with .mt5wl-* or
  * gated on html.mt5wl-js, so nothing here can affect the homepage or other pages.
  * Colours, radii and spacing reuse the design tokens from the shared stylesheet.
  */
@@ -52,7 +52,7 @@
 .mt5wl-check { padding-top: 4px; }
 .mt5wl-page strong { font-weight: var(--font-weight-medium, 500); }
 
-/* How It Works: five steps — 1 / 2 / 3 / 5 columns */
+/* Process steps: 1 / 2 / 3 / 5 columns (3- and 4-step variants below) */
 .mt5wl-steps {
   display: grid; gap: 1rem; grid-template-columns: 1fr;
   list-style: none; margin: 0; padding: 0;
@@ -85,4 +85,29 @@
 }
 
 /* Final CTA paragraph on the dark panel */
-.mt5wl-cta-text { color: color-mix(in oklab, var(--color-accent, #fff) 70%, transparent); }
+.mt5wl-cta-text, .mt5wl-cta-text p { color: #fcfcfcb3; }
+@supports (color: color-mix(in lab, red, red)) {
+  .mt5wl-cta-text, .mt5wl-cta-text p { color: color-mix(in oklab, var(--color-accent, #fcfcfc) 70%, transparent); }
+}
+
+@media (min-width: 80rem) {
+  .mt5wl-steps.mt5wl-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mt5wl-steps.mt5wl-steps-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Additional mega menus (same placement as the template's #all-pages-mega-menu) */
+.mt5wl-mega { width: 80%; left: 50%; transform: translate(-50%, 10px); }
+.mt5wl-mega.active { transform: translate(-50%); }
+
+/* "Typical timeline" note pill */
+.mt5wl-note { max-width: 100%; }
+
+/* Card bodies that contain lists */
+.mt5wl-card-body ul li, .mt5wl-card-body ol li { font-size: var(--text-tagline-2); line-height: var(--text-tagline-2--line-height); }
+.mt5wl-card-body .mt5wl-check svg { transition: stroke .4s ease-out; }
+.group\/process-card:hover .mt5wl-card-body li { color: color-mix(in oklab, var(--color-accent) 80%, transparent); }
+.group\/process-card:hover .mt5wl-card-body .mt5wl-check svg { stroke: var(--color-accent); }
+
+/* Lists in the dark CTA panel */
+.mt5wl-cta-text li { color: color-mix(in oklab, var(--color-accent) 80%, transparent); }
+.mt5wl-cta-text .mt5wl-check svg { stroke: var(--color-accent); }
