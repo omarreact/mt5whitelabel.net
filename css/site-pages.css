@@ -85,7 +85,10 @@
 }
 
 /* Final CTA paragraph on the dark panel */
-.mt5wl-cta-text { color: color-mix(in oklab, var(--color-accent, #fff) 70%, transparent); }
+.mt5wl-cta-text, .mt5wl-cta-text p { color: #fcfcfcb3; }
+@supports (color: color-mix(in lab, red, red)) {
+  .mt5wl-cta-text, .mt5wl-cta-text p { color: color-mix(in oklab, var(--color-accent, #fcfcfc) 70%, transparent); }
+}
 
 @media (min-width: 80rem) {
   .mt5wl-steps.mt5wl-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
