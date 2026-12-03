@@ -1,0 +1,49 @@
+{
+  "tool": "Web Audit Studio SiteMirror",
+  "version": "2.0.1",
+  "source": "https://saas-ns-next.pixels71.workers.dev/",
+  "createdAt": "2026-12-03T07:48:12.120Z",
+  "options": {
+    "maxPages": 1,
+    "maxDepth": 25,
+    "maxBytes": 524288000,
+    "includeSubdomains": false,
+    "respectRobots": false,
+    "singlePage": true,
+    "allSrcsetCandidates": true
+  },
+  "totals": {
+    "pages": 1,
+    "assets": 155,
+    "bytes": 18243592,
+    "embeddedDataBytes": 3890452,
+    "failed": 0,
+    "skipped": 0
+  },
+  "assetsByKind": {
+    "css": 2,
+    "image": 129,
+    "js": 13,
+    "font": 10,
+    "data": 1
+  },
+  "pages": [
+    {
+      "url": "https://saas-ns-next.pixels71.workers.dev/",
+      "file": "index.html",
+      "status": 200,
+      "title": "SaaS || Nexsas"
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "externalFrames": [],
+  "needsLocalServer": false,
+  "warnings": [
+    "Forms are kept, but submitting them needs the original server."
+  ],
+  "limitations": [
+    "Content behind logins, server-side features (search, forms, carts) and content created only after user actions are not captured.",
+    "Resources whose addresses are computed at runtime and never appear in HTML, CSS or JS text may be missing."
+  ]
+}
