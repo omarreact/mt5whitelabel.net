@@ -111,3 +111,44 @@
 /* Lists in the dark CTA panel */
 .mt5wl-cta-text li { color: color-mix(in oklab, var(--color-accent) 80%, transparent); }
 .mt5wl-cta-text .mt5wl-check svg { stroke: var(--color-accent); }
+
+/* ---------- Homepage on the template layout ---------- */
+/* Process section with five steps: 2 per row, then 3, then all five */
+@media (min-width: 64rem) {
+  .mt5wl-grid5 { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 1rem; }
+  .mt5wl-grid5 > div { grid-column: span 2 / span 2; }
+}
+@media (min-width: 80rem) {
+  .mt5wl-grid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mt5wl-grid5 > div { grid-column: span 1 / span 1; }
+}
+/* Paragraph on the dark benefits card */
+.mt5wl-on-dark { color: #fcfcfcb3; font-size: var(--text-tagline-2); line-height: var(--text-tagline-2--line-height); }
+@supports (color: color-mix(in lab, red, red)) {
+  .mt5wl-on-dark { color: color-mix(in oklab, var(--color-accent, #fcfcfc) 70%, transparent); }
+}
+/* Feature cards under the logo wall: same cards as the process section */
+@media (min-width: 64rem) { .mt5wl-includes > div { grid-column: span 3 / span 3; } }
+/* The template hides these until its own scripts animate them; the site pages show them directly. */
+.mt5wl-page [data-text-reveal], .mt5wl-page [data-ns-avatar], .mt5wl-page [data-fan-card], .mt5wl-page [data-fan-pill] { opacity: 1; }
+html:not(.mt5wl-js) [data-ns-animate] { opacity: 1; }
+/* Hero: the intro copy is longer than the template's one-liner, so allow more height */
+@media (min-width: 48rem) { .mt5wl-hero { height: 1760px; } }
+@media (min-width: 64rem) { .mt5wl-hero { height: 1040px; } }
+@media (min-width: 80rem) { .mt5wl-hero { height: 1080px; } }
+@media (min-width: 96rem) { .mt5wl-hero { height: 1180px; } }
+/* Process-style cards: show the whole paragraph (no hover needed, so it reads on touch screens) */
+.mt5wl-card-open > div { height: auto; min-height: 275px; gap: 2.5rem; }
+.mt5wl-card-open > div > div, .mt5wl-card-open > div > div:hover,
+.group\/process-card:hover .mt5wl-card-open > div > div { height: auto; }
+.mt5wl-card-open .group\/process-card:hover > div { height: auto; }
+/* Why-MT5 cards: let longer copy grow the card instead of being cut off */
+.mt5wl-feat > div { height: auto; min-height: 442px; }
+/* Benefit cards whose text the template hides on phones: stack it under the graphic */
+@media (max-width: 47.99rem) {
+  .mt5wl-stack { height: auto; }
+  .mt5wl-stack > div { flex-direction: column; height: auto; }
+  .mt5wl-stack > div > .hidden { display: flex; width: 100%; padding-top: 1rem; }
+  .mt5wl-stack > div > figure, .mt5wl-stack > div > div:first-child { min-height: 200px; width: 100%; flex: none; }
+  .mt5wl-feat p { padding-inline: 1rem; }
+}
