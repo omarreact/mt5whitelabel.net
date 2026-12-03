@@ -143,12 +143,12 @@ html:not(.mt5wl-js) [data-ns-animate] { opacity: 1; }
 .group\/process-card:hover .mt5wl-card-open > div > div { height: auto; }
 .mt5wl-card-open .group\/process-card:hover > div { height: auto; }
 /* Why-MT5 cards: let longer copy grow the card instead of being cut off */
-.mt5wl-feat > div { height: auto; min-height: 442px; }
+.mt5wl-feat > div { height: auto; min-height: 442px; padding-bottom: 1.5rem; }
+.mt5wl-feat h3 + p { padding-inline: 1.5rem; }
 /* Benefit cards whose text the template hides on phones: stack it under the graphic */
 @media (max-width: 47.99rem) {
   .mt5wl-stack { height: auto; }
   .mt5wl-stack > div { flex-direction: column; height: auto; }
   .mt5wl-stack > div > .hidden { display: flex; width: 100%; padding-top: 1rem; }
   .mt5wl-stack > div > figure, .mt5wl-stack > div > div:first-child { min-height: 200px; width: 100%; flex: none; }
-  .mt5wl-feat p { padding-inline: 1rem; }
 }
