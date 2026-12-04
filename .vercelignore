@@ -1,0 +1,14 @@
+# Files used to build and maintain the site. Vercel only needs the static files
+# (index.html, pages/, css/, js/, fonts/, images/, data/ and vercel.json).
+/README.md
+/CREDITS.md
+/package.json
+/package-lock.json
+/.prettierrc.json
+/.prettierignore
+/components
+/scripts
+/src
+/node_modules
+# Page list exported from Google Sheets, kept in the repository for reference
+/mt5whitelabel.net.html
