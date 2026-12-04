@@ -6,6 +6,7 @@ Static website. No build step: every page is plain HTML.
 index.html              Home page (loads css/style.css and js/main.js)
 pages/                  Every inner page (loads ../css/style.css and ../js/main.js)
   about-us.html
+  services.html                   (overview of every service, grouped like the header menu)
   mt5-white-label.html
   company-formation-uk-fca.html   (one file per jurisdiction)
   ...
