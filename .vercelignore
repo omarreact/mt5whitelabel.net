@@ -6,7 +6,6 @@
 /package-lock.json
 /.prettierrc.json
 /.prettierignore
-/components
 /scripts
 /src
 /node_modules

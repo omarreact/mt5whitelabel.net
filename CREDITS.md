@@ -17,6 +17,7 @@ cropped and converted to WebP for the site.
 | `team-meeting.webp`, `menu-services.webp` | Business Meeting | Direct Media | [StockSnap](https://stocksnap.io/photo/business-meeting-Z1ZIMB54UM) |
 | `business-planning-desk.webp` | Business Working | Direct Media | [StockSnap](https://stocksnap.io/photo/business-working-RRJH1KMRMW) |
 | `city-office-towers.webp`, `menu-formation.webp` | City Buildings | Matt Bango | [StockSnap](https://stocksnap.io/photo/city-buildings-RGMVZUTRGE) |
+| `office-desk-computer.webp` | Marketing woman office working | Negative Space (Pexels) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apple-blogging-coder-36990.jpg) |
 
 ## Made for this site
 
@@ -26,22 +27,20 @@ cropped and converted to WebP for the site.
   the logo mark.
 - `images/banners/dashboard-*.webp` and `images/mockups/`: illustrative dashboards and account
   cards. The names and figures in them are examples, not real data.
+- `images/banners/hero-gradient.webp`, `abstract-teal-waves.webp` and `trading-screens-art.webp`:
+  artwork generated in the brand colours. The charts in it are random, not real market data.
+- `images/icons/globe-network.svg`, `report-card.svg`, `user-badge.svg` and `images/avatars/`:
+  illustrations for the home page cards.
 
 ## Icons
 
-- Feature icons (`images/icons/features/`) and the mega menu icons in `components/header.html`
+- Feature icons (`images/icons/features/`) and the mega menu icons in `src/components/icons.js`
   are from [Lucide](https://lucide.dev), licensed under the
   [ISC licence](https://github.com/lucide-icons/lucide/blob/main/LICENSE).
-- `fonts/site-icons.woff2` is a subset of the icon font that came with the site template.
+- `fonts/site-icons.woff2` is a subset of the icon font that came with the site template the
+  design is based on, used under its licence.
 
 ## Fonts
 
 - [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) by Rasmus Andersson and others,
   licensed under the [SIL Open Font License 1.1](https://openfontlicense.org).
-
-## From the site template
-
-These files came with the site template the design is based on and are used under its licence:
-`images/banners/hero-bg.webp`, `market-data-screens.jpg`, `trader-desk-monitors.jpg`,
-`abstract-light-curves.jpg`, `images/icons/world-map-globe.svg`, `feature-card-outline.svg`,
-`user-icon.svg` and `images/avatars/`.

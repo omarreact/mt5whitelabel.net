@@ -1,14 +1,14 @@
 {
   "name": "mt5whitelabel-net",
   "private": true,
-  "description": "Static MT5 White Label site. Pages are plain HTML; the header and footer come from components/, and css/style.css is compiled from src/tailwind.css with Tailwind CSS.",
+  "description": "Static MT5 White Label site. The pages are built from JavaScript components in src/ into plain HTML, and css/style.css is compiled from src/tailwind.css with Tailwind CSS.",
   "scripts": {
-    "build:pages": "node scripts/build-pages.js",
-    "build:css": "tailwindcss -i src/tailwind.css -o css/style.css",
+    "build:pages": "node scripts/build.js",
+    "build:css": "tailwindcss -i src/tailwind.css -o css/style.css --minify",
     "build:site": "npm run build:pages && npm run build:css",
     "watch:css": "tailwindcss -i src/tailwind.css -o css/style.css --watch",
-    "format": "prettier --write --log-level warn components scripts js/main.js src/tailwind.css index.html \"pages/*.html\"",
-    "check": "prettier --check components scripts js/main.js src/tailwind.css index.html \"pages/*.html\""
+    "format": "prettier --write --log-level warn src scripts js/main.js index.html \"pages/*.html\"",
+    "check": "prettier --check src scripts js/main.js index.html \"pages/*.html\""
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

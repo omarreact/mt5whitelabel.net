@@ -614,6 +614,81 @@
       "source": "/data/site.webmanifest.webmanifest",
       "destination": "/data/site.webmanifest",
       "permanent": true
+    },
+    {
+      "source": "/packages",
+      "destination": "/pages/packages.html",
+      "permanent": true
+    },
+    {
+      "source": "/packages/",
+      "destination": "/pages/packages.html",
+      "permanent": true
+    },
+    {
+      "source": "/packages/index.html",
+      "destination": "/pages/packages.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/pages/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/pages/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/index.html",
+      "destination": "/pages/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/pages/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions/",
+      "destination": "/pages/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions/index.html",
+      "destination": "/pages/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/pages/cookie-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy/",
+      "destination": "/pages/cookie-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy/index.html",
+      "destination": "/pages/cookie-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/risk-disclosure",
+      "destination": "/pages/risk-disclosure.html",
+      "permanent": true
+    },
+    {
+      "source": "/risk-disclosure/",
+      "destination": "/pages/risk-disclosure.html",
+      "permanent": true
+    },
+    {
+      "source": "/risk-disclosure/index.html",
+      "destination": "/pages/risk-disclosure.html",
+      "permanent": true
     }
   ]
 }

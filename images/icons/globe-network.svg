@@ -1,0 +1,31 @@
+<svg width="273" height="201" viewBox="0 0 273 201" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="g"><circle cx="143" cy="104" r="90"/></clipPath></defs>
+<circle cx="143" cy="104" r="90" fill="#E5F7F4"/>
+<g clip-path="url(#g)" stroke="#045F64" stroke-opacity="0.35" stroke-width="1">
+<ellipse cx="143" cy="104" rx="22.5" ry="90"/>
+<ellipse cx="143" cy="104" rx="45.0" ry="90"/>
+<ellipse cx="143" cy="104" rx="67.5" ry="90"/>
+<line x1="143" y1="14" x2="143" y2="194"/>
+<ellipse cx="143" cy="26.1" rx="45.0" ry="5.4"/>
+<ellipse cx="143" cy="59.0" rx="77.9" ry="9.4"/>
+<ellipse cx="143" cy="104.0" rx="90.0" ry="10.8"/>
+<ellipse cx="143" cy="149.0" rx="77.9" ry="9.4"/>
+<ellipse cx="143" cy="181.9" rx="45.0" ry="5.4"/>
+</g>
+<circle cx="143" cy="104" r="90" stroke="#045F64" stroke-opacity="0.6" stroke-width="1.2"/>
+<ellipse cx="143" cy="104" rx="128" ry="40" transform="rotate(-18 143 104)" stroke="#045F64" stroke-opacity="0.45" stroke-dasharray="3 4"/>
+<ellipse cx="143" cy="104" rx="120" ry="52" transform="rotate(22 143 104)" stroke="#045F64" stroke-opacity="0.3"/>
+<path d="M96 70Q137 36 178 58" stroke="#045F64" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M178 58Q188 36 198 128" stroke="#045F64" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M118 150Q134 78 150 100" stroke="#045F64" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M96 70Q123 48 150 100" stroke="#045F64" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="96" cy="70" r="6" fill="#C6F56F" fill-opacity="0.5"/><circle cx="96" cy="70" r="3" fill="#045F64"/>
+<circle cx="178" cy="58" r="6" fill="#C6F56F" fill-opacity="0.5"/><circle cx="178" cy="58" r="3" fill="#045F64"/>
+<circle cx="198" cy="128" r="6" fill="#C6F56F" fill-opacity="0.5"/><circle cx="198" cy="128" r="3" fill="#045F64"/>
+<circle cx="118" cy="150" r="6" fill="#C6F56F" fill-opacity="0.5"/><circle cx="118" cy="150" r="3" fill="#045F64"/>
+<circle cx="150" cy="100" r="6" fill="#C6F56F" fill-opacity="0.5"/><circle cx="150" cy="100" r="3" fill="#045F64"/>
+<circle cx="24.4" cy="128.2" r="3.5" fill="#045F64"/>
+<circle cx="253.2" cy="53.8" r="3.5" fill="#045F64"/>
+<circle cx="181.8" cy="168.2" r="3.5" fill="#045F64"/>
+<circle cx="123.3" cy="43.3" r="3.5" fill="#045F64"/>
+</svg>
