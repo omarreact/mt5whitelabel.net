@@ -21,20 +21,31 @@
   background: var(--color-white, #fff); color: var(--color-secondary);
 }
 
-/* ---------- Scroll reveal (mirrors the homepage fade/blur-in) ---------- */
-.mt5wl-js [data-ns-animate] {
-  opacity: 0;
-  filter: blur(16px);
-  transform: translateY(24px);
-  transition: opacity .8s ease-out, filter .8s ease-out, transform .8s cubic-bezier(.22, 1, .36, 1);
-}
-.mt5wl-js header [data-ns-animate] { transform: translateY(-24px); }
-.mt5wl-js [data-ns-animate].mt5wl-in { opacity: 1; filter: blur(0); transform: none; }
+/* ---------- Entrance animations (played by js/main.js with the template's timings) ----------
+ * Hidden until main.js starts their entrance and adds .mt5wl-in; the motion itself is done in JS
+ * so each element keeps its own transform and filter. */
+.mt5wl-js [data-ns-animate]:not(.mt5wl-in),
+.mt5wl-js [data-text-reveal]:not(.mt5wl-in),
+.mt5wl-js [data-ns-avatar]:not(.mt5wl-in),
+.mt5wl-js [data-fan-card]:not(.mt5wl-in),
+.mt5wl-js [data-fan-pill]:not(.mt5wl-in) { opacity: 0 !important; }
+.mt5wl-js [data-ns-animate].mt5wl-in,
+.mt5wl-js [data-text-reveal].mt5wl-in,
+.mt5wl-js [data-ns-avatar].mt5wl-in,
+.mt5wl-js [data-fan-card].mt5wl-in,
+.mt5wl-js [data-fan-pill].mt5wl-in { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .mt5wl-js [data-ns-animate] { opacity: 1; filter: none; transform: none; transition: none; }
+  .mt5wl-js [data-ns-animate]:not(.mt5wl-in),
+  .mt5wl-js [data-text-reveal]:not(.mt5wl-in),
+  .mt5wl-js [data-ns-avatar]:not(.mt5wl-in),
+  .mt5wl-js [data-fan-card]:not(.mt5wl-in),
+  .mt5wl-js [data-fan-pill]:not(.mt5wl-in) { opacity: 1 !important; }
 }
+/* Words of a text reveal while they animate (main.js removes these spans afterwards) */
+.mt5wl-wm { display: inline-block; clip-path: inset(0 -0.25em); }
+.mt5wl-wi { display: inline-block; }
 
-/* ---------- Mobile navigation (state handled by js/mt5-white-label.js) ---------- */
+/* ---------- Mobile navigation (state handled by js/main.js) ---------- */
 .mt5wl-js #mobile-nav-sidebar {
   transform: translateX(-100%);
   transition: transform .75s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .75s;
@@ -55,7 +66,7 @@
 }
 
 /* ---------- FAQ accordion height animation ---------- */
-.mt5wl-page [data-faq-content] { transition: height .4s ease; }
+.mt5wl-page [data-faq-content] { transition: height .6s cubic-bezier(.625, .05, 0, 1); }
 
 /* ---------- Content components ---------- */
 .mt5wl-check { padding-top: 4px; }
