@@ -170,3 +170,14 @@ html:not(.mt5wl-js) [data-ns-animate] { opacity: 1; }
   .mt5wl-svc-group + .mt5wl-svc-group { margin-top: 120px; }
   .mt5wl-svc-group > h2 { font-size: var(--text-heading-4); line-height: var(--text-heading-4--line-height); }
 }
+
+/* Inner pages built from the template's Services and Projects page designs. */
+.mt5wl-step-no { display: inline-block; font-size: 52px; line-height: 1; font-weight: 500; opacity: .35; }
+.mt5wl-photo { aspect-ratio: 4 / 3; width: 100%; max-width: 640px; margin-inline: auto; }
+.mt5wl-photo img { height: 100%; }
+@media (min-width: 64rem) {
+  .mt5wl-rev > :first-child { order: 2; }
+}
+.mt5wl-hero-more ul, .mt5wl-hero-more ol { text-align: left; }
+.mt5wl-card-text ul, .mt5wl-card-text ol { text-align: left; }
+.mt5wl-on-dark p { color: inherit; }
