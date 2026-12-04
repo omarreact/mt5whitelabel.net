@@ -1,11 +1,17 @@
-/* Tailwind CSS source for css/style.css. Build with: npm run build:css */
+/* Tailwind CSS source for css/style.css. Build with: npm run build:css
+ *
+ * The pages are styled with Tailwind utility classes in their HTML. This file only holds what
+ * those classes build on: the theme (colours, type scale, fonts), the font files, base styles
+ * for headings and paragraphs, two custom utilities, and the hidden state of elements that
+ * js/main.js animates in. Tailwind scans the pages and js/main.js and writes only the
+ * utilities they use to css/style.css. */
 @import "tailwindcss" source(none);
 @source "../index.html";
 @source "../pages/*.html";
 @source "../js/main.js";
 
 @theme {
-  --font-inter-tight: "Inter Tight", sans-serif;
+  --font-inter-tight: "Inter Tight", "Inter Tight Fallback";
   --color-primary-500: #864ffe;
   --color-primary-600: #7c31f6;
   --color-secondary: #1a1a1c;
@@ -48,11 +54,22 @@
   --text-tagline-3--line-height: 150%;
   --ease-bouncy: cubic-bezier(.34, 1.42, .64, 1);
   --ease-expand-in: cubic-bezier(.32, .72, 0, 1);
-  --animate-breathe: breathe 2.2s ease-in-out infinite;
   --breakpoint-lp: 90rem;
   --shadow-8: 0px 12.5px 40px -6px #1c222b1a;
-  @keyframes breathe { 50% { transform: scale(1.08); } }
+  --animate-breathe: breathe 2.2s ease-in-out infinite;
+  --animate-menu-in: menu-in .3s forwards;
+
+  @keyframes breathe {
+    50% { transform: scale(1.08); }
+  }
+  /* Desktop menus opening */
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 }
+
+/* Glyphs of the next-sass icon font, used as ns-shape-1 ... ns-shape-128 (see @utility below) */
 @theme inline {
   --ns-shape-1: "\e900";
   --ns-shape-2: "\e901";
@@ -184,6 +201,7 @@
   --ns-shape-128: "\e97f";
 }
 
+/* Inter Tight (variable weight, split by script) and its metric-matched fallback */
 @font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/13ae3e01af63c0ce-s.35p9_4tnsm_o4.woff2")format("woff2"); unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 @font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/0ee4b8f05dcd9fee-s.1q0qwmqzyniyk.woff2")format("woff2"); unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
 @font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/9eba4caf7edd2921-s.02gir8avbbwr_.woff2")format("woff2"); unicode-range:U+1F??}
@@ -192,10 +210,8 @@
 @font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/b8d1f0a88dfecec3-s.1e3bxj0ebt1gg.woff2")format("woff2"); unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/ab57efd000576a30-s.p.3fofz6dws3mg0.woff2")format("woff2"); unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face { font-family:Inter Tight Fallback; src:local(Arial); ascent-override:100.51%; descent-override:25.03%; line-gap-override:0.0%; size-adjust:96.39%}
-.inter_tight_b5ca6843-module__UAYtVW__className { font-family:Inter Tight,Inter Tight Fallback; font-style:normal}
-.inter_tight_b5ca6843-module__UAYtVW__variable { --font-inter-tight:"Inter Tight", "Inter Tight Fallback"}
-
-@font-face{font-family:next-sass;src:url("../fonts/next-sass.eot");src:url("../fonts/next-sass.eot")format("embedded-opentype"),url("../fonts/next-sass.ttf")format("truetype"),url("../fonts/next-sass.woff")format("woff"),url("../images/icons/next-sass.svg")format("svg");font-weight:400;font-style:normal;font-display:block}
+/* next-sass icon font */
+@font-face{ font-family:next-sass; src:url("../fonts/next-sass.eot"); src:url("../fonts/next-sass.eot")format("embedded-opentype"),url("../fonts/next-sass.ttf")format("truetype"),url("../fonts/next-sass.woff")format("woff"),url("../images/icons/next-sass.svg")format("svg"); font-weight:400; font-style:normal; font-display:block }
 
 @layer base {
   h1, h2, h3, h4, h5, h6 { @apply font-inter-tight font-normal text-black; }
@@ -206,233 +222,35 @@
   h5 { @apply text-heading-5; }
   h6 { @apply text-heading-6; }
   p { @apply text-tagline-2 font-normal text-background-14/60 sm:text-tagline-1; }
+
+  /* Elements js/main.js animates in stay hidden until their entrance starts (it adds .mt5wl-in).
+   * html.mt5wl-js is set by an inline script in each page's head, so without JavaScript, or
+   * with reduced motion, everything is simply shown. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mt5wl-js :is([data-ns-animate], [data-text-reveal], [data-ns-avatar], [data-fan-card], [data-fan-pill]):not(.mt5wl-in) {
+      opacity: 0 !important;
+    }
+  }
 }
 
+/* Page-width container: 1290px wide, 20px side padding until the lp breakpoint */
 @utility main-container {
-  max-width: 1290px; padding-inline: calc(var(--spacing) * 5); margin-inline: auto;
+  max-width: 1290px;
+  padding-inline: calc(var(--spacing) * 5);
+  margin-inline: auto;
   @variant lp { padding-inline: 0; }
 }
 
+/* Icon from the next-sass font: <span class="ns-shape-12"></span> */
 @utility ns-shape-* {
-  speak: never; font-variant: normal; text-transform: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  font-style: normal; font-weight: 400; line-height: 1; font-family: next-sass !important;
+  speak: never;
+  font-variant: normal;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  font-family: next-sass !important;
   &::before { content: --value(--ns-shape-*); }
 }
-
-*{box-sizing:border-box}
-[data-ns-animate],[data-text-reveal],[data-ns-avatar],[data-fan-card],[data-fan-pill]{opacity:0}
-.footer-link-v2 { @apply relative inline-block overflow-hidden text-tagline-1 font-normal text-secondary max-[426px]:text-tagline-2; }
-.footer-link-v2::before { @apply absolute bottom-0 left-0 h-px w-full origin-right scale-x-0 bg-secondary transition-transform duration-500 content-[""]; }
-@media (hover: hover) { .footer-link-v2:hover::before { @apply origin-left scale-x-100; } }
-body{font-family:var(--font-inter-tight);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.nav-item{position:relative}
-.nav-item .nav-arrow{transition:transform .3s}
-.nav-item.active .nav-arrow,.nav-item.menu-active .nav-arrow{transform:rotate(180deg)}
-.mega-menu,.dropdown-menu,.customer-dropdown-menu{opacity:0;pointer-events:none;visibility:hidden;transition:all .3s;transform:translateY(10px)}
-.mega-menu.active,.dropdown-menu.active,.customer-dropdown-menu.active{opacity:1;pointer-events:auto;visibility:visible;transform:translateY(0)}
-.mega-menu-bridge,.dropdown-menu-bridge{opacity:0;pointer-events:none;transition:opacity .3s}
-.nav-item.active .mega-menu-bridge,.nav-item.active .dropdown-menu-bridge{opacity:1;pointer-events:auto}
-.mega-menu.active,.dropdown-menu.active{transform:translateY(0)}
-.mega-menu,.dropdown-menu,.customer-dropdown-menu{transition:opacity .3s,transform .3s,pointer-events 0s .3s}
-.mega-menu.active,.dropdown-menu.active,.customer-dropdown-menu.active{transition:opacity .3s,transform .3s,pointer-events}
-.nav-item:hover .nav-arrow{transform:rotate(180deg)}
-header:has(#all-pages-mega-menu.active) .nav-item[data-menu=all-pages-mega-menu] .nav-arrow{transform:rotate(180deg)}
-.mega-menu{z-index:50}
-#all-pages-mega-menu{width:80%;left:50%;transform:translate(-50%,10px)}
-#all-pages-mega-menu.active{animation:.3s forwards allPagesMenuSlideIn;transform:translate(-50%)}
-@keyframes allPagesMenuSlideIn{0%{opacity:0;transform:translate(-50%,10px)scale(.98)}to{opacity:1;transform:translate(-50%)scale(1)}}
-.dropdown-menu,.customer-dropdown-menu{z-index:50}
-@media (max-width:1279px){.mega-menu,.dropdown-menu{display:none!important}}
-@keyframes menuSlideIn{0%{opacity:0;transform:translateY(10px)scale(.98)}to{opacity:1;transform:translateY(0)scale(1)}}
-@keyframes menuSlideOut{0%{opacity:1;transform:translateY(0)scale(1)}to{opacity:0;transform:translateY(10px)scale(.98)}}
-.mega-menu.active,.dropdown-menu.active{animation:.3s forwards menuSlideIn}
-.nav-item:focus-within .nav-arrow{transform:rotate(180deg)}
-.nav-item:focus-within .mega-menu,.nav-item:focus-within .dropdown-menu{opacity:1;pointer-events:auto;transform:translateY(0)}
-
-/* ---- site-pages.css ---- */
-/* Site pages (generated from the content docs) — scoped styles.
- * Loaded only by the generated pages. Every selector is prefixed with .mt5wl-* or
- * gated on html.mt5wl-js, so nothing here can affect the homepage or other pages.
- * Colours, radii and spacing reuse the design tokens from the shared stylesheet.
- */
-
-/* ---------- Skip link ---------- */
-.mt5wl-skip:focus {
-  position: fixed; top: 12px; left: 12px; z-index: 100;
-  width: auto; height: auto; margin: 0; clip-path: none; overflow: visible; white-space: normal;
-  padding: 8px 16px; border-radius: 9999px;
-  background: var(--color-white, #fff); color: var(--color-secondary);
-}
-
-/* ---------- Entrance animations (played by js/main.js with the template's timings) ----------
- * Hidden until main.js starts their entrance and adds .mt5wl-in; the motion itself is done in JS
- * so each element keeps its own transform and filter. */
-.mt5wl-js [data-ns-animate]:not(.mt5wl-in),
-.mt5wl-js [data-text-reveal]:not(.mt5wl-in),
-.mt5wl-js [data-ns-avatar]:not(.mt5wl-in),
-.mt5wl-js [data-fan-card]:not(.mt5wl-in),
-.mt5wl-js [data-fan-pill]:not(.mt5wl-in) { opacity: 0 !important; }
-.mt5wl-js [data-ns-animate].mt5wl-in,
-.mt5wl-js [data-text-reveal].mt5wl-in,
-.mt5wl-js [data-ns-avatar].mt5wl-in,
-.mt5wl-js [data-fan-card].mt5wl-in,
-.mt5wl-js [data-fan-pill].mt5wl-in { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .mt5wl-js [data-ns-animate]:not(.mt5wl-in),
-  .mt5wl-js [data-text-reveal]:not(.mt5wl-in),
-  .mt5wl-js [data-ns-avatar]:not(.mt5wl-in),
-  .mt5wl-js [data-fan-card]:not(.mt5wl-in),
-  .mt5wl-js [data-fan-pill]:not(.mt5wl-in) { opacity: 1 !important; }
-}
-/* Words of a text reveal while they animate (main.js removes these spans afterwards) */
-.mt5wl-wm { display: inline-block; clip-path: inset(0 -0.25em); }
-.mt5wl-wi { display: inline-block; }
-
-/* ---------- Mobile navigation (state handled by js/main.js) ---------- */
-.mt5wl-js #mobile-nav-sidebar {
-  transform: translateX(-100%);
-  transition: transform .75s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .75s;
-}
-.mt5wl-js #mobile-nav-sidebar.mt5wl-open {
-  transform: none; visibility: visible; pointer-events: auto;
-  transition: transform .75s cubic-bezier(.22, 1, .36, 1);
-}
-.mt5wl-js .mobile-nav-backdrop { transition: opacity .45s ease; }
-.mt5wl-js .mobile-nav-backdrop.mt5wl-open { opacity: 1; pointer-events: auto; }
-.mt5wl-js .mobile-nav-panel {
-  transform: translateX(100%);
-  transition: transform .65s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .65s;
-}
-.mt5wl-js .mobile-nav-panel.mt5wl-open {
-  transform: none; visibility: visible; pointer-events: auto;
-  transition: transform .65s cubic-bezier(.22, 1, .36, 1);
-}
-
-/* ---------- FAQ accordion height animation ---------- */
-.mt5wl-page [data-faq-content] { transition: height .6s cubic-bezier(.625, .05, 0, 1); }
-
-/* ---------- Content components ---------- */
-.mt5wl-check { padding-top: 4px; }
-.mt5wl-page strong { font-weight: var(--font-weight-medium, 500); }
-
-/* Process steps: 1 / 2 / 3 / 5 columns (3- and 4-step variants below) */
-.mt5wl-steps {
-  display: grid; gap: 1rem; grid-template-columns: 1fr;
-  list-style: none; margin: 0; padding: 0;
-}
-@media (min-width: 48rem) { .mt5wl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .mt5wl-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 80rem) { .mt5wl-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.mt5wl-steps > li > div { min-height: 275px; }
-
-/* Comparison table */
-.mt5wl-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.mt5wl-table-wrap:focus-visible { outline: 2px solid var(--color-ns-green, #c6f56f); outline-offset: 2px; }
-.mt5wl-table {
-  width: 100%; min-width: 560px; border-collapse: collapse;
-  font-family: var(--font-inter-tight); text-align: left;
-}
-.mt5wl-table th, .mt5wl-table td {
-  padding: 18px 24px; vertical-align: top;
-  font-size: var(--text-tagline-1); line-height: var(--text-tagline-1--line-height);
-  color: var(--color-secondary);
-}
-.mt5wl-table thead th { font-size: var(--text-heading-6); line-height: var(--text-heading-6--line-height); font-weight: 500; }
-.mt5wl-table tbody th { font-weight: 500; }
-.mt5wl-table tbody td { color: color-mix(in oklab, var(--color-secondary) 60%, transparent); }
-.mt5wl-table tbody tr { border-top: 1px solid var(--color-stroke-3, #e5e5e5); }
-.mt5wl-table .mt5wl-highlight { background: color-mix(in oklab, var(--color-background-15) 6%, transparent); }
-.mt5wl-table thead .mt5wl-highlight { color: var(--color-background-15); }
-@media (max-width: 39.99rem) {
-  .mt5wl-table th, .mt5wl-table td { padding: 14px 16px; font-size: var(--text-tagline-2); line-height: var(--text-tagline-2--line-height); }
-}
-
-/* Final CTA paragraph on the dark panel */
-.mt5wl-cta-text, .mt5wl-cta-text p { color: #fcfcfcb3; }
-@supports (color: color-mix(in lab, red, red)) {
-  .mt5wl-cta-text, .mt5wl-cta-text p { color: color-mix(in oklab, var(--color-accent, #fcfcfc) 70%, transparent); }
-}
-
-@media (min-width: 80rem) {
-  .mt5wl-steps.mt5wl-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mt5wl-steps.mt5wl-steps-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-/* Additional mega menus (same placement as the template's #all-pages-mega-menu) */
-.mt5wl-mega { width: 80%; left: 50%; transform: translate(-50%, 10px); }
-.mt5wl-mega.active { transform: translate(-50%); }
-
-/* "Typical timeline" note pill */
-.mt5wl-note { max-width: 100%; }
-
-/* Card bodies that contain lists */
-.mt5wl-card-body ul li, .mt5wl-card-body ol li { font-size: var(--text-tagline-2); line-height: var(--text-tagline-2--line-height); }
-.mt5wl-card-body .mt5wl-check svg { transition: stroke .4s ease-out; }
-.group\/process-card:hover .mt5wl-card-body li { color: color-mix(in oklab, var(--color-accent) 80%, transparent); }
-.group\/process-card:hover .mt5wl-card-body .mt5wl-check svg { stroke: var(--color-accent); }
-
-/* Lists in the dark CTA panel */
-.mt5wl-cta-text li { color: color-mix(in oklab, var(--color-accent) 80%, transparent); }
-.mt5wl-cta-text .mt5wl-check svg { stroke: var(--color-accent); }
-
-/* ---------- Homepage on the template layout ---------- */
-/* Process section with five steps: 2 per row, then 3, then all five */
-@media (min-width: 64rem) {
-  .mt5wl-grid5 { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 1rem; }
-  .mt5wl-grid5 > div { grid-column: span 2 / span 2; }
-}
-@media (min-width: 80rem) {
-  .mt5wl-grid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .mt5wl-grid5 > div { grid-column: span 1 / span 1; }
-}
-/* Paragraph on the dark benefits card */
-.mt5wl-on-dark { color: #fcfcfcb3; font-size: var(--text-tagline-2); line-height: var(--text-tagline-2--line-height); }
-@supports (color: color-mix(in lab, red, red)) {
-  .mt5wl-on-dark { color: color-mix(in oklab, var(--color-accent, #fcfcfc) 70%, transparent); }
-}
-/* Feature cards under the logo wall: same cards as the process section */
-@media (min-width: 64rem) { .mt5wl-includes > div { grid-column: span 3 / span 3; } }
-/* The template hides these until its own scripts animate them; the site pages show them directly. */
-.mt5wl-page [data-text-reveal], .mt5wl-page [data-ns-avatar], .mt5wl-page [data-fan-card], .mt5wl-page [data-fan-pill] { opacity: 1; }
-html:not(.mt5wl-js) [data-ns-animate] { opacity: 1; }
-/* Hero: the intro copy is longer than the template's one-liner, so allow more height */
-@media (min-width: 48rem) { .mt5wl-hero { height: 1760px; } }
-@media (min-width: 64rem) { .mt5wl-hero { height: 1040px; } }
-@media (min-width: 80rem) { .mt5wl-hero { height: 1080px; } }
-@media (min-width: 96rem) { .mt5wl-hero { height: 1180px; } }
-/* Process-style cards: show the whole paragraph (no hover needed, so it reads on touch screens) */
-.mt5wl-card-open > div { height: auto; min-height: 275px; gap: 2.5rem; }
-.mt5wl-card-open > div > div, .mt5wl-card-open > div > div:hover,
-.group\/process-card:hover .mt5wl-card-open > div > div { height: auto; }
-.mt5wl-card-open .group\/process-card:hover > div { height: auto; }
-/* Why-MT5 cards: let longer copy grow the card instead of being cut off */
-.mt5wl-feat > div { height: auto; min-height: 442px; padding-bottom: 1.5rem; }
-.mt5wl-feat h3 + p { padding-inline: 1.5rem; }
-/* Benefit cards whose text the template hides on phones: stack it under the graphic */
-@media (max-width: 47.99rem) {
-  .mt5wl-stack { height: auto; }
-  .mt5wl-stack > div { flex-direction: column; height: auto; }
-  .mt5wl-stack > div > .hidden { display: flex; width: 100%; padding-top: 1rem; }
-  .mt5wl-stack > div > figure, .mt5wl-stack > div > div:first-child { min-height: 200px; width: 100%; flex: none; }
-}
-
-
-/* Services overview page: header clearance below lg, group spacing and group heading size. */
-@media (max-width: 63.99rem) { .mt5wl-svc-top { padding-top: 140px; } }
-.mt5wl-svc-group + .mt5wl-svc-group { margin-top: 80px; }
-@media (min-width: 64rem) {
-  .mt5wl-svc-group + .mt5wl-svc-group { margin-top: 120px; }
-  .mt5wl-svc-group > h2 { font-size: var(--text-heading-4); line-height: var(--text-heading-4--line-height); }
-}
-
-/* Inner pages built from the template's Services and Projects page designs. */
-.mt5wl-step-no { display: inline-block; font-size: 52px; line-height: 1; font-weight: 500; opacity: .35; }
-.mt5wl-photo { aspect-ratio: 4 / 3; width: 100%; max-width: 640px; margin-inline: auto; }
-.mt5wl-photo img { height: 100%; }
-@media (min-width: 64rem) {
-  .mt5wl-rev > :first-child { order: 2; }
-}
-.mt5wl-hero-more ul, .mt5wl-hero-more ol { text-align: left; }
-.mt5wl-card-text ul, .mt5wl-card-text ol { text-align: left; }
-.mt5wl-on-dark p { color: inherit; }
-
