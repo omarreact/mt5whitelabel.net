@@ -1,0 +1,256 @@
+/* Tailwind CSS source for css/style.css. Build with: npm run build:css
+ *
+ * The pages are styled with Tailwind utility classes in their HTML. This file only holds what
+ * those classes build on: the theme (colours, type scale, fonts), the font files, base styles
+ * for headings and paragraphs, two custom utilities, and the hidden state of elements that
+ * js/main.js animates in. Tailwind scans the pages and js/main.js and writes only the
+ * utilities they use to css/style.css. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../pages/*.html";
+@source "../js/main.js";
+
+@theme {
+  --font-inter-tight: "Inter Tight", "Inter Tight Fallback";
+  --color-primary-500: #864ffe;
+  --color-primary-600: #7c31f6;
+  --color-secondary: #1a1a1c;
+  --color-accent: #fcfcfc;
+  --color-background-1: #fcfcfd;
+  --color-background-2: #f9fafb;
+  --color-background-3: #f4f5f8;
+  --color-background-4: #f0f2f6;
+  --color-background-8: #070b10;
+  --color-background-13: #f2f5fa;
+  --color-background-14: #0d0d12;
+  --color-background-15: #045f64;
+  --color-stroke-1: #dfe4eb;
+  --color-stroke-2: #e3e7ed;
+  --color-stroke-3: #d7dde5;
+  --color-stroke-4: #eceff4;
+  --color-stroke-9: var(--color-background-8);
+  --color-ns-yellow: #f9eb57;
+  --color-ns-green: #c6f56f;
+  --color-ns-red: #ffb9a2;
+  --color-ns-cyan: #83e7ee;
+  --text-heading-1: 4.25rem;
+  --text-heading-1--line-height: 110%;
+  --text-heading-2: 3.25rem;
+  --text-heading-2--line-height: 120%;
+  --text-heading-3: 2.5rem;
+  --text-heading-3--line-height: 120%;
+  --text-heading-4: 2rem;
+  --text-heading-4--line-height: 130%;
+  --text-heading-5: 1.5rem;
+  --text-heading-5--line-height: 140%;
+  --text-heading-6: 1.25rem;
+  --text-heading-6--line-height: 140%;
+  --text-tagline-lg: 1.125rem;
+  --text-tagline-1: 1rem;
+  --text-tagline-1--line-height: 150%;
+  --text-tagline-2: .875rem;
+  --text-tagline-2--line-height: 150%;
+  --text-tagline-3: .75rem;
+  --text-tagline-3--line-height: 150%;
+  --ease-bouncy: cubic-bezier(.34, 1.42, .64, 1);
+  --ease-expand-in: cubic-bezier(.32, .72, 0, 1);
+  --breakpoint-lp: 90rem;
+  --shadow-8: 0px 12.5px 40px -6px #1c222b1a;
+  --animate-breathe: breathe 2.2s ease-in-out infinite;
+  --animate-menu-in: menu-in .3s forwards;
+
+  @keyframes breathe {
+    50% { transform: scale(1.08); }
+  }
+  /* Desktop menus opening */
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+/* Glyphs of the next-sass icon font, used as ns-shape-1 ... ns-shape-128 (see @utility below) */
+@theme inline {
+  --ns-shape-1: "\e900";
+  --ns-shape-2: "\e901";
+  --ns-shape-3: "\e902";
+  --ns-shape-4: "\e903";
+  --ns-shape-5: "\e904";
+  --ns-shape-6: "\e905";
+  --ns-shape-7: "\e906";
+  --ns-shape-8: "\e907";
+  --ns-shape-9: "\e908";
+  --ns-shape-10: "\e909";
+  --ns-shape-11: "\e90a";
+  --ns-shape-12: "\e90b";
+  --ns-shape-13: "\e90c";
+  --ns-shape-14: "\e90d";
+  --ns-shape-15: "\e90e";
+  --ns-shape-16: "\e90f";
+  --ns-shape-17: "\e910";
+  --ns-shape-18: "\e911";
+  --ns-shape-19: "\e912";
+  --ns-shape-20: "\e913";
+  --ns-shape-21: "\e914";
+  --ns-shape-22: "\e915";
+  --ns-shape-23: "\e916";
+  --ns-shape-24: "\e917";
+  --ns-shape-25: "\e918";
+  --ns-shape-26: "\e919";
+  --ns-shape-27: "\e91a";
+  --ns-shape-28: "\e91b";
+  --ns-shape-29: "\e91c";
+  --ns-shape-30: "\e91d";
+  --ns-shape-31: "\e91e";
+  --ns-shape-32: "\e91f";
+  --ns-shape-33: "\e920";
+  --ns-shape-34: "\e921";
+  --ns-shape-35: "\e922";
+  --ns-shape-36: "\e923";
+  --ns-shape-37: "\e924";
+  --ns-shape-38: "\e925";
+  --ns-shape-39: "\e926";
+  --ns-shape-40: "\e927";
+  --ns-shape-41: "\e928";
+  --ns-shape-42: "\e929";
+  --ns-shape-43: "\e92a";
+  --ns-shape-44: "\e92b";
+  --ns-shape-45: "\e92c";
+  --ns-shape-46: "\e92d";
+  --ns-shape-47: "\e92e";
+  --ns-shape-48: "\e92f";
+  --ns-shape-49: "\e930";
+  --ns-shape-50: "\e931";
+  --ns-shape-51: "\e932";
+  --ns-shape-52: "\e933";
+  --ns-shape-53: "\e934";
+  --ns-shape-54: "\e935";
+  --ns-shape-55: "\e936";
+  --ns-shape-56: "\e937";
+  --ns-shape-57: "\e938";
+  --ns-shape-58: "\e939";
+  --ns-shape-59: "\e93a";
+  --ns-shape-60: "\e93b";
+  --ns-shape-61: "\e93c";
+  --ns-shape-62: "\e93d";
+  --ns-shape-63: "\e93e";
+  --ns-shape-64: "\e93f";
+  --ns-shape-65: "\e940";
+  --ns-shape-66: "\e941";
+  --ns-shape-67: "\e942";
+  --ns-shape-68: "\e943";
+  --ns-shape-69: "\e944";
+  --ns-shape-70: "\e945";
+  --ns-shape-71: "\e946";
+  --ns-shape-72: "\e947";
+  --ns-shape-73: "\e948";
+  --ns-shape-74: "\e949";
+  --ns-shape-75: "\e94a";
+  --ns-shape-76: "\e94b";
+  --ns-shape-77: "\e94c";
+  --ns-shape-78: "\e94d";
+  --ns-shape-79: "\e94e";
+  --ns-shape-80: "\e94f";
+  --ns-shape-81: "\e950";
+  --ns-shape-82: "\e951";
+  --ns-shape-83: "\e952";
+  --ns-shape-84: "\e953";
+  --ns-shape-85: "\e954";
+  --ns-shape-86: "\e955";
+  --ns-shape-87: "\e956";
+  --ns-shape-88: "\e957";
+  --ns-shape-89: "\e958";
+  --ns-shape-90: "\e959";
+  --ns-shape-91: "\e95a";
+  --ns-shape-92: "\e95b";
+  --ns-shape-93: "\e95c";
+  --ns-shape-94: "\e95d";
+  --ns-shape-95: "\e95e";
+  --ns-shape-96: "\e95f";
+  --ns-shape-97: "\e960";
+  --ns-shape-98: "\e961";
+  --ns-shape-99: "\e962";
+  --ns-shape-100: "\e963";
+  --ns-shape-101: "\e964";
+  --ns-shape-102: "\e965";
+  --ns-shape-103: "\e966";
+  --ns-shape-104: "\e967";
+  --ns-shape-105: "\e968";
+  --ns-shape-106: "\e969";
+  --ns-shape-107: "\e96a";
+  --ns-shape-108: "\e96b";
+  --ns-shape-109: "\e96c";
+  --ns-shape-110: "\e96d";
+  --ns-shape-111: "\e96e";
+  --ns-shape-112: "\e96f";
+  --ns-shape-113: "\e970";
+  --ns-shape-114: "\e971";
+  --ns-shape-115: "\e972";
+  --ns-shape-116: "\e973";
+  --ns-shape-117: "\e974";
+  --ns-shape-118: "\e975";
+  --ns-shape-119: "\e976";
+  --ns-shape-120: "\e977";
+  --ns-shape-121: "\e978";
+  --ns-shape-122: "\e979";
+  --ns-shape-123: "\e97a";
+  --ns-shape-124: "\e97b";
+  --ns-shape-125: "\e97c";
+  --ns-shape-126: "\e97d";
+  --ns-shape-127: "\e97e";
+  --ns-shape-128: "\e97f";
+}
+
+/* Inter Tight (variable weight, split by script) and its metric-matched fallback */
+@font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/13ae3e01af63c0ce-s.35p9_4tnsm_o4.woff2")format("woff2"); unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/0ee4b8f05dcd9fee-s.1q0qwmqzyniyk.woff2")format("woff2"); unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/9eba4caf7edd2921-s.02gir8avbbwr_.woff2")format("woff2"); unicode-range:U+1F??}
+@font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/f6752bd2263820da-s.3hqxvms4e79hg.woff2")format("woff2"); unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}
+@font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/f285987c35230861-s.1xbprfp_s2_ea.woff2")format("woff2"); unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/b8d1f0a88dfecec3-s.1e3bxj0ebt1gg.woff2")format("woff2"); unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face { font-family:Inter Tight; font-style:normal; font-weight:100 900; font-display:swap; src:url("../fonts/ab57efd000576a30-s.p.3fofz6dws3mg0.woff2")format("woff2"); unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face { font-family:Inter Tight Fallback; src:local(Arial); ascent-override:100.51%; descent-override:25.03%; line-gap-override:0.0%; size-adjust:96.39%}
+/* next-sass icon font */
+@font-face{ font-family:next-sass; src:url("../fonts/next-sass.eot"); src:url("../fonts/next-sass.eot")format("embedded-opentype"),url("../fonts/next-sass.ttf")format("truetype"),url("../fonts/next-sass.woff")format("woff"),url("../images/icons/next-sass.svg")format("svg"); font-weight:400; font-style:normal; font-display:block }
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 { @apply font-inter-tight font-normal text-black; }
+  h1 { @apply text-heading-4 font-medium sm:text-heading-3 md:text-heading-2 xl:text-heading-1; }
+  h2 { @apply text-heading-5 sm:text-heading-4 md:text-heading-3 xl:text-heading-2; }
+  h3 { @apply text-heading-5 md:text-heading-4 xl:text-heading-3; }
+  h4 { @apply text-heading-4; }
+  h5 { @apply text-heading-5; }
+  h6 { @apply text-heading-6; }
+  p { @apply text-tagline-2 font-normal text-background-14/60 sm:text-tagline-1; }
+
+  /* Elements js/main.js animates in stay hidden until their entrance starts (it adds .mt5wl-in).
+   * html.mt5wl-js is set by an inline script in each page's head, so without JavaScript, or
+   * with reduced motion, everything is simply shown. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mt5wl-js :is([data-ns-animate], [data-text-reveal], [data-ns-avatar], [data-fan-card], [data-fan-pill]):not(.mt5wl-in) {
+      opacity: 0 !important;
+    }
+  }
+}
+
+/* Page-width container: 1290px wide, 20px side padding until the lp breakpoint */
+@utility main-container {
+  max-width: 1290px;
+  padding-inline: calc(var(--spacing) * 5);
+  margin-inline: auto;
+  @variant lp { padding-inline: 0; }
+}
+
+/* Icon from the next-sass font: <span class="ns-shape-12"></span> */
+@utility ns-shape-* {
+  speak: never;
+  font-variant: normal;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  font-family: next-sass !important;
+  &::before { content: --value(--ns-shape-*); }
+}

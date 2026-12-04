@@ -1,0 +1,13 @@
+{
+  "name": "mt5whitelabel-net",
+  "private": true,
+  "description": "Static site. css/style.css is compiled from src/tailwind.css with Tailwind CSS.",
+  "scripts": {
+    "build:css": "tailwindcss -i src/tailwind.css -o css/style.css --minify",
+    "watch:css": "tailwindcss -i src/tailwind.css -o css/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
