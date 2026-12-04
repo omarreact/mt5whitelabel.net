@@ -602,7 +602,17 @@
     },
     {
       "source": "/images/aPD-K55xUNkB2D2X_og-image.jpg",
-      "destination": "/images/banners/apd-k55xunkb2d2x-og-image.jpg",
+      "destination": "/images/brand/og-image.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/banners/apd-k55xunkb2d2x-og-image.jpg",
+      "destination": "/images/brand/og-image.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/data/site.webmanifest.webmanifest",
+      "destination": "/data/site.webmanifest",
       "permanent": true
     }
   ]
