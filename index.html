@@ -2298,11 +2298,12 @@
       <section
         aria-labelledby="page-title"
         class="relative overflow-hidden bg-background-15 pt-[140px] pb-[80px] md:pb-[120px] lg:pt-[190px] lg:pb-[130px]"
+        data-hero-parallax="true"
       >
         <img
           alt=""
           aria-hidden="true"
-          class="absolute inset-y-0 right-0 h-full w-full object-cover opacity-70 lg:w-[75%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
+          class="absolute inset-y-0 right-0 h-full w-full animate-drift object-cover opacity-70 will-change-transform motion-reduce:animate-none lg:w-[75%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
           decoding="async"
           height="1000"
           src="images/banners/abstract-teal-waves.webp"
@@ -2316,7 +2317,12 @@
           <div class="space-y-7 text-center lg:col-span-6 lg:text-left">
             <div data-ns-animate="true">
               <span
-                class="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-inter-tight text-tagline-3 text-white"
+                class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-inter-tight text-tagline-3 text-white"
+                ><span aria-hidden="true" class="relative flex size-2"
+                  ><span
+                    class="absolute inline-flex size-full animate-ping rounded-full bg-ns-green opacity-75 motion-reduce:animate-none"
+                  ></span
+                  ><span class="relative inline-flex size-2 rounded-full bg-ns-green"></span></span
                 >MT5 White Label
                 <a class="text-ns-green underline" href="pages/mt5-white-label.html">Learn more</a></span
               >
@@ -2520,8 +2526,8 @@
                 </span></a
               >
             </div>
-            <ul class="mx-auto flex max-w-max flex-col gap-3 text-left lg:mx-0" data-ns-animate="true">
-              <li class="flex items-center gap-3 text-tagline-1 text-white/90">
+            <ul class="mx-auto flex max-w-max flex-col gap-3 text-left lg:mx-0">
+              <li class="flex items-center gap-3 text-tagline-1 text-white/90" data-ns-animate="true">
                 <span class="grid size-6 shrink-0 place-items-center rounded-full bg-ns-green" aria-hidden="true"
                   ><svg
                     class="size-3.5 text-background-15"
@@ -2536,7 +2542,7 @@
                 ></span>
                 Your Brand Everywhere
               </li>
-              <li class="flex items-center gap-3 text-tagline-1 text-white/90">
+              <li class="flex items-center gap-3 text-tagline-1 text-white/90" data-ns-animate="true">
                 <span class="grid size-6 shrink-0 place-items-center rounded-full bg-ns-green" aria-hidden="true"
                   ><svg
                     class="size-3.5 text-background-15"
@@ -2551,7 +2557,7 @@
                 ></span>
                 Manager and Administrator Access
               </li>
-              <li class="flex items-center gap-3 text-tagline-1 text-white/90">
+              <li class="flex items-center gap-3 text-tagline-1 text-white/90" data-ns-animate="true">
                 <span class="grid size-6 shrink-0 place-items-center rounded-full bg-ns-green" aria-hidden="true"
                   ><svg
                     class="size-3.5 text-background-15"
@@ -2569,43 +2575,172 @@
             </ul>
           </div>
           <div class="relative hidden md:block lg:col-span-6 lg:-mr-[18%]" data-ns-animate="true">
-            <div
-              class="rounded-[22px] bg-white/10 p-2 shadow-[0_40px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 backdrop-blur"
-            >
-              <img
-                alt="Broker dashboard with daily trading volume, clients by region and active accounts"
-                class="block w-full rounded-2xl"
-                decoding="async"
-                height="793"
-                sizes="(min-width: 1024px) 60vw, (min-width: 768px) 90vw, 1px"
-                src="images/banners/dashboard-overview-1600.webp"
-                srcset="
-                  images/banners/dashboard-overview-640.webp   640w,
-                  images/banners/dashboard-overview-1080.webp 1080w,
-                  images/banners/dashboard-overview-1600.webp 1600w,
-                  images/banners/dashboard-overview-2400.webp 2400w
-                "
-                width="1600"
-              />
+            <div class="transition-[translate] duration-700 ease-out" data-depth="1">
+              <div
+                class="relative animate-float rounded-[22px] bg-white/10 p-2 shadow-[0_40px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 backdrop-blur motion-reduce:animate-none"
+              >
+                <img
+                  alt="Broker dashboard with daily trading volume, clients by region and active accounts"
+                  class="block w-full rounded-2xl"
+                  decoding="async"
+                  height="793"
+                  sizes="(min-width: 1024px) 60vw, (min-width: 768px) 90vw, 1px"
+                  src="images/banners/dashboard-overview-1600.webp"
+                  srcset="
+                    images/banners/dashboard-overview-640.webp   640w,
+                    images/banners/dashboard-overview-1080.webp 1080w,
+                    images/banners/dashboard-overview-1600.webp 1600w,
+                    images/banners/dashboard-overview-2400.webp 2400w
+                  "
+                  width="1600"
+                />
+                <div aria-hidden="true" class="pointer-events-none absolute inset-2 overflow-hidden rounded-2xl">
+                  <div
+                    class="absolute inset-y-0 left-0 w-1/4 animate-sheen bg-linear-to-r from-transparent via-white/30 to-transparent motion-reduce:hidden"
+                  ></div>
+                </div>
+              </div>
             </div>
             <div
-              class="absolute -bottom-12 -left-3 w-[52%] rounded-[18px] bg-white/10 p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.4)] ring-1 ring-white/25 backdrop-blur lg:-left-12"
+              class="absolute -bottom-12 -left-3 w-[52%] transition-[translate] duration-700 ease-out lg:-left-12"
+              data-depth="1.8"
             >
-              <img
-                alt="Payments overview with deposits, withdrawals and approved requests"
-                class="block w-full rounded-xl"
-                decoding="async"
-                height="793"
-                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 1px"
-                src="images/banners/dashboard-payments-1600.webp"
-                srcset="
-                  images/banners/dashboard-payments-640.webp   640w,
-                  images/banners/dashboard-payments-1080.webp 1080w,
-                  images/banners/dashboard-payments-1600.webp 1600w,
-                  images/banners/dashboard-payments-2400.webp 2400w
-                "
-                width="1600"
-              />
+              <div
+                class="animate-float rounded-[18px] bg-white/10 p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.4)] ring-1 ring-white/25 backdrop-blur [animation-delay:-3.5s] [animation-duration:6s] motion-reduce:animate-none"
+              >
+                <img
+                  alt="Payments overview with deposits, withdrawals and approved requests"
+                  class="block w-full rounded-xl"
+                  decoding="async"
+                  height="793"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 1px"
+                  src="images/banners/dashboard-payments-1600.webp"
+                  srcset="
+                    images/banners/dashboard-payments-640.webp   640w,
+                    images/banners/dashboard-payments-1080.webp 1080w,
+                    images/banners/dashboard-payments-1600.webp 1600w,
+                    images/banners/dashboard-payments-2400.webp 2400w
+                  "
+                  width="1600"
+                />
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              class="absolute -top-8 left-6 z-10 h-[68px] w-[290px] transition-[translate] duration-700 ease-out lg:left-10"
+              data-depth="2.2"
+            >
+              <div
+                class="absolute inset-0 flex animate-feed items-center gap-3 rounded-2xl bg-white px-4 shadow-[0_20px_40px_rgba(0,0,0,0.25)] motion-reduce:animate-none"
+              >
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ns-green text-background-15"
+                  ><svg
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M19 8v6M22 11h-6" /></svg
+                ></span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-tagline-2 font-medium text-secondary">New client registered</p>
+                  <p class="text-tagline-3 text-secondary/60">Just now</p>
+                </div>
+                <span class="relative flex size-2.5">
+                  <span
+                    class="absolute inline-flex size-full animate-ping rounded-full bg-ns-green opacity-75 motion-reduce:animate-none"
+                  ></span>
+                  <span class="relative inline-flex size-2.5 rounded-full bg-background-15"></span>
+                </span>
+              </div>
+              <div
+                class="absolute inset-0 flex animate-feed items-center gap-3 rounded-2xl bg-white px-4 shadow-[0_20px_40px_rgba(0,0,0,0.25)] motion-reduce:animate-none opacity-0 [animation-delay:3s]"
+              >
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ns-green text-background-15"
+                  ><svg
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+                    />
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg
+                ></span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-tagline-2 font-medium text-secondary">Deposit approved</p>
+                  <p class="text-tagline-3 text-secondary/60">Just now</p>
+                </div>
+                <span class="relative flex size-2.5">
+                  <span
+                    class="absolute inline-flex size-full animate-ping rounded-full bg-ns-green opacity-75 motion-reduce:animate-none"
+                  ></span>
+                  <span class="relative inline-flex size-2.5 rounded-full bg-background-15"></span>
+                </span>
+              </div>
+              <div
+                class="absolute inset-0 flex animate-feed items-center gap-3 rounded-2xl bg-white px-4 shadow-[0_20px_40px_rgba(0,0,0,0.25)] motion-reduce:animate-none opacity-0 [animation-delay:6s]"
+              >
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ns-green text-background-15"
+                  ><svg
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M22 7 13.5 15.5l-5-5L2 17" />
+                    <path d="M16 7h6v6" /></svg
+                ></span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-tagline-2 font-medium text-secondary">Order executed</p>
+                  <p class="text-tagline-3 text-secondary/60">Just now</p>
+                </div>
+                <span class="relative flex size-2.5">
+                  <span
+                    class="absolute inline-flex size-full animate-ping rounded-full bg-ns-green opacity-75 motion-reduce:animate-none"
+                  ></span>
+                  <span class="relative inline-flex size-2.5 rounded-full bg-background-15"></span>
+                </span>
+              </div>
+              <div
+                class="absolute inset-0 flex animate-feed items-center gap-3 rounded-2xl bg-white px-4 shadow-[0_20px_40px_rgba(0,0,0,0.25)] motion-reduce:animate-none opacity-0 [animation-delay:9s]"
+              >
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ns-green text-background-15"
+                  ><svg
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" /></svg
+                ></span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-tagline-2 font-medium text-secondary">Withdrawal processed</p>
+                  <p class="text-tagline-3 text-secondary/60">Just now</p>
+                </div>
+                <span class="relative flex size-2.5">
+                  <span
+                    class="absolute inline-flex size-full animate-ping rounded-full bg-ns-green opacity-75 motion-reduce:animate-none"
+                  ></span>
+                  <span class="relative inline-flex size-2.5 rounded-full bg-background-15"></span>
+                </span>
+              </div>
             </div>
           </div>
         </div>

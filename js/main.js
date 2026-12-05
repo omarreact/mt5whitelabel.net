@@ -8,7 +8,7 @@
  *   - [data-counter-trigger] numbers count up, [data-chart-bar] bars draw in
  *   - the feature fan ([data-feature-fan]), stacked card carousel ([data-features-carousel]),
  *     logo wall swaps ([data-logo-wall]) and avatar pop-in ([data-ns-avatar])
- *   - the header moving up once the page scrolls
+ *   - the header moving up once the page scrolls, home banner screenshots following the pointer
  *   - FAQ accordion (height + text lines), mega menus, mobile navigation, button icon slide
  *   - smooth mouse-wheel scrolling, like the template's Lenis setup
  * With prefers-reduced-motion everything is shown in its final state and nothing moves.
@@ -604,6 +604,38 @@
     });
   }
 
+  /* ---------- Home banner: the screenshots follow the pointer a little ----------
+   * Each [data-depth] layer moves by its depth times the pointer's offset from the middle of the
+   * banner (CSS transitions the translate). Only for a mouse, and not with reduced motion. */
+  function initHeroParallax() {
+    var hero = document.querySelector('[data-hero-parallax]');
+    if (!hero || reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var layers = slice(hero.querySelectorAll('[data-depth]'));
+    if (!layers.length) return;
+    var frame = 0,
+      px = 0,
+      py = 0;
+    function move(x, y) {
+      layers.forEach(function (el) {
+        var d = parseFloat(el.getAttribute('data-depth')) || 1;
+        el.style.translate = (x * d).toFixed(1) + 'px ' + (y * d).toFixed(1) + 'px';
+      });
+    }
+    hero.addEventListener('pointermove', function (e) {
+      px = e.clientX;
+      py = e.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(function () {
+        frame = 0;
+        var r = hero.getBoundingClientRect();
+        move(((px - r.left) / r.width - 0.5) * -16, ((py - r.top) / r.height - 0.5) * -12);
+      });
+    });
+    hero.addEventListener('pointerleave', function () {
+      move(0, 0);
+    });
+  }
+
   /* ---------- Smooth wheel scrolling (the template uses Lenis: lerp 0.1, wheel only) ----------
    * Mouse-wheel scrolling glides to its target; touch, keyboard and scrollbar stay native.
    * Off with prefers-reduced-motion, and for anything that scrolls on its own (menus, sidebar). */
@@ -945,6 +977,7 @@
     initMegaMenu();
     initMobileNav();
     initFaq();
+    initHeroParallax();
     initCounters();
     initCharts();
     initFan();

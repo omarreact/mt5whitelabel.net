@@ -8,7 +8,11 @@
 const { html } = require('./html');
 
 // Hero: a large dashboard screenshot with a smaller one overlapping its lower left corner, both
-// in frosted frames. Shown from the md breakpoint up.
+// in frosted frames, plus a card of back-office activity. Shown from the md breakpoint up.
+// Movement: the frames bob up and down (animate-float), a band of light crosses the large one
+// (animate-sheen) and the activity card shows one event after another (animate-feed, 3s each).
+// js/main.js shifts the [data-depth] layers a little with the pointer. All of it stops with
+// reduced motion.
 const screenshot = (name, alt, sizes, cls) =>
   html`<img
     alt="${alt}"
@@ -26,25 +30,89 @@ const screenshot = (name, alt, sizes, cls) =>
     width="1600"
   />`;
 
+const lucide = (paths) =>
+  `<svg class="size-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">${paths}</svg>`;
+
+// Example events, like the figures in the screenshots (Lucide icons, ISC licence).
+const ACTIVITY = [
+  {
+    title: 'New client registered',
+    icon: lucide(
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" />',
+    ),
+  },
+  {
+    title: 'Deposit approved',
+    icon: lucide(
+      '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />',
+    ),
+  },
+  { title: 'Order executed', icon: lucide('<path d="M22 7 13.5 15.5l-5-5L2 17" /><path d="M16 7h6v6" />') },
+  { title: 'Withdrawal processed', icon: lucide('<path d="M7 7h10v10" /><path d="M7 17 17 7" />') },
+];
+const FEED_DELAY = ['', '[animation-delay:3s]', '[animation-delay:6s]', '[animation-delay:9s]'];
+const PARALLAX = 'transition-[translate] duration-700 ease-out';
+
+const activityFeed = html`<div
+  aria-hidden="true"
+  class="absolute -top-8 left-6 z-10 h-[68px] w-[290px] ${PARALLAX} lg:left-10"
+  data-depth="2.2"
+>
+  ${ACTIVITY.map(
+    (item, i) =>
+      html`<div
+        class="absolute inset-0 flex animate-feed items-center gap-3 rounded-2xl bg-white px-4 shadow-[0_20px_40px_rgba(0,0,0,0.25)] motion-reduce:animate-none ${
+          i ? 'opacity-0' : ''
+        } ${FEED_DELAY[i]}"
+      >
+        <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ns-green text-background-15"
+          >${item.icon}</span
+        >
+        <div class="min-w-0 flex-1">
+          <p class="text-tagline-2 font-medium text-secondary">${item.title}</p>
+          <p class="text-tagline-3 text-secondary/60">Just now</p>
+        </div>
+        <span class="relative flex size-2.5">
+          <span
+            class="absolute inline-flex size-full animate-ping rounded-full bg-ns-green opacity-75 motion-reduce:animate-none"
+          ></span>
+          <span class="relative inline-flex size-2.5 rounded-full bg-background-15"></span>
+        </span>
+      </div>`,
+  )}
+</div>`;
+
 const heroScreens = html`<div class="relative hidden md:block lg:col-span-6 lg:-mr-[18%]" data-ns-animate="true">
-  <div class="rounded-[22px] bg-white/10 p-2 shadow-[0_40px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 backdrop-blur">
-    ${screenshot(
-      'dashboard-overview',
-      'Broker dashboard with daily trading volume, clients by region and active accounts',
-      '(min-width: 1024px) 60vw, (min-width: 768px) 90vw, 1px',
-      'block w-full rounded-2xl',
-    )}
+  <div class="${PARALLAX}" data-depth="1">
+    <div
+      class="relative animate-float rounded-[22px] bg-white/10 p-2 shadow-[0_40px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 backdrop-blur motion-reduce:animate-none"
+    >
+      ${screenshot(
+        'dashboard-overview',
+        'Broker dashboard with daily trading volume, clients by region and active accounts',
+        '(min-width: 1024px) 60vw, (min-width: 768px) 90vw, 1px',
+        'block w-full rounded-2xl',
+      )}
+      <div aria-hidden="true" class="pointer-events-none absolute inset-2 overflow-hidden rounded-2xl">
+        <div
+          class="absolute inset-y-0 left-0 w-1/4 animate-sheen bg-linear-to-r from-transparent via-white/30 to-transparent motion-reduce:hidden"
+        ></div>
+      </div>
+    </div>
   </div>
-  <div
-    class="absolute -bottom-12 -left-3 w-[52%] rounded-[18px] bg-white/10 p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.4)] ring-1 ring-white/25 backdrop-blur lg:-left-12"
-  >
-    ${screenshot(
-      'dashboard-payments',
-      'Payments overview with deposits, withdrawals and approved requests',
-      '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 1px',
-      'block w-full rounded-xl',
-    )}
+  <div class="absolute -bottom-12 -left-3 w-[52%] ${PARALLAX} lg:-left-12" data-depth="1.8">
+    <div
+      class="animate-float rounded-[18px] bg-white/10 p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.4)] ring-1 ring-white/25 backdrop-blur [animation-delay:-3.5s] [animation-duration:6s] motion-reduce:animate-none"
+    >
+      ${screenshot(
+        'dashboard-payments',
+        'Payments overview with deposits, withdrawals and approved requests',
+        '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 1px',
+        'block w-full rounded-xl',
+      )}
+    </div>
   </div>
+  ${activityFeed}
 </div>`;
 
 const marketsCarousel = html`<div class="relative z-30 h-[224px]">

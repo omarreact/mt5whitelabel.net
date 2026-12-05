@@ -130,17 +130,20 @@ function stepCard({ title, text }, index) {
  *   })
  *
  * Dark teal banner with the brand wave artwork: the text on the left, the dashboard screenshots
- * on the right (below the text on tablets, left out on phones).
+ * and an activity card on the right (below the text on tablets, left out on phones). The artwork
+ * drifts slowly, the badge dot pulses and the highlights come in one by one; the screenshots
+ * move as described in home-art.js.
  */
 function homeHero({ badge, title, accent, lead, buttons, highlights }) {
   return html`<section
     aria-labelledby="page-title"
     class="relative overflow-hidden bg-background-15 pt-[140px] pb-[80px] md:pb-[120px] lg:pt-[190px] lg:pb-[130px]"
+    data-hero-parallax="true"
   >
     <img
       alt=""
       aria-hidden="true"
-      class="absolute inset-y-0 right-0 h-full w-full object-cover opacity-70 lg:w-[75%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
+      class="absolute inset-y-0 right-0 h-full w-full animate-drift object-cover opacity-70 will-change-transform motion-reduce:animate-none lg:w-[75%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
       decoding="async"
       height="1000"
       src="/images/banners/abstract-teal-waves.webp"
@@ -154,7 +157,12 @@ function homeHero({ badge, title, accent, lead, buttons, highlights }) {
       <div class="space-y-7 text-center lg:col-span-6 lg:text-left">
         <div data-ns-animate="true">
           <span
-            class="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-inter-tight text-tagline-3 text-white"
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-inter-tight text-tagline-3 text-white"
+            ><span aria-hidden="true" class="relative flex size-2"
+              ><span
+                class="absolute inline-flex size-full animate-ping rounded-full bg-ns-green opacity-75 motion-reduce:animate-none"
+              ></span
+              ><span class="relative inline-flex size-2 rounded-full bg-ns-green"></span></span
             >${badge.text} <a class="text-ns-green underline" href="${badge.link.href}">${badge.link.label}</a></span
           >
         </div>
@@ -175,10 +183,10 @@ function homeHero({ badge, title, accent, lead, buttons, highlights }) {
             }),
           )}
         </div>
-        <ul class="mx-auto flex max-w-max flex-col gap-3 text-left lg:mx-0" data-ns-animate="true">
+        <ul class="mx-auto flex max-w-max flex-col gap-3 text-left lg:mx-0">
           ${highlights.map(
             (item) =>
-              html`<li class="flex items-center gap-3 text-tagline-1 text-white/90">
+              html`<li class="flex items-center gap-3 text-tagline-1 text-white/90" data-ns-animate="true">
                 <span class="grid size-6 shrink-0 place-items-center rounded-full bg-ns-green" aria-hidden="true"
                   ><svg
                     class="size-3.5 text-background-15"

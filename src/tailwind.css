@@ -59,10 +59,57 @@
   --shadow-8: 0px 12.5px 40px -6px #1c222b1a;
   --animate-breathe: breathe 2.2s ease-in-out infinite;
   --animate-menu-in: menu-in 0.3s forwards;
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-sheen: sheen 7s ease-in-out infinite;
+  --animate-feed: feed 12s infinite;
 
   @keyframes breathe {
     50% {
       transform: scale(1.08);
+    }
+  }
+  /* Home banner: the wave artwork drifting slowly */
+  @keyframes drift {
+    from {
+      transform: scale(1.04) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.14) translate3d(-3%, 2%, 0);
+    }
+  }
+  /* Home banner: screenshots bobbing up and down */
+  @keyframes float {
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  /* Home banner: a band of light crossing the dashboard, then a pause */
+  @keyframes sheen {
+    0%,
+    55% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    85%,
+    100% {
+      transform: translateX(420%) skewX(-20deg);
+    }
+  }
+  /* Home banner: activity cards taking turns; four cards, each shown for a quarter of the cycle */
+  @keyframes feed {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    3%,
+    22% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    25%,
+    100% {
+      opacity: 0;
+      transform: translateY(-10px);
     }
   }
   /* Desktop menus opening */
