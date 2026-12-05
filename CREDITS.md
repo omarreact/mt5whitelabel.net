@@ -27,7 +27,7 @@ cropped and converted to WebP for the site.
   the logo mark.
 - `images/banners/dashboard-*.webp` and `images/mockups/`: illustrative dashboards and account
   cards. The names and figures in them are examples, not real data.
-- `images/banners/hero-gradient.webp`, `abstract-teal-waves.webp` and `trading-screens-art.webp`:
+- `images/banners/abstract-teal-waves.webp` and `trading-screens-art.webp`:
   artwork generated in the brand colours. The charts in it are random, not real market data.
 - `images/icons/globe-network.svg`, `report-card.svg`, `user-badge.svg` and `images/avatars/`:
   illustrations for the home page cards.

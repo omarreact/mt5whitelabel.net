@@ -17,7 +17,7 @@ src/tailwind.css        Tailwind source: theme (colours, type scale), fonts, bas
 scripts/build.js        Builds the pages from src/ and formats them with Prettier
 index.html, pages/      The built pages. Do not edit by hand: edit src/ and rebuild
 css/style.css           Generated from src/tailwind.css. Do not edit by hand
-js/main.js              The one script every page uses (menus, FAQ, tabs, animations), loaded with defer
+js/main.js              The one script every page uses (menus, FAQ, animations), loaded with defer
 images/brand/           Logo, logo mark (each with a -dark version for dark backgrounds) and the social share image
 images/icons/           Favicons, app icons and small SVG illustrations
 images/icons/features/  Feature icons used on the home page

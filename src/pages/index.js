@@ -19,7 +19,8 @@ module.exports = {
   sections: [
     homeHero({
       badge: { text: 'MT5 White Label', link: { label: 'Learn more', href: '/pages/mt5-white-label.html' } },
-      title: 'MT5 White Label Solution for Forex Brokers',
+      title: 'MT5 White Label Solution for',
+      accent: 'Forex Brokers',
       lead: 'Launch your own branded MetaTrader 5 brokerage on proven infrastructure. You set the trading conditions. We run the platform, servers and integrations.',
       buttons: [
         { label: 'Get Started', href: '/pages/contact-us.html' },

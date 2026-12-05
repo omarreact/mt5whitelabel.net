@@ -8,7 +8,7 @@
  *   - [data-counter-trigger] numbers count up, [data-chart-bar] bars draw in
  *   - the feature fan ([data-feature-fan]), stacked card carousel ([data-features-carousel]),
  *     logo wall swaps ([data-logo-wall]) and avatar pop-in ([data-ns-avatar])
- *   - hero image wipe ([data-hero-wipe]) and the header moving up once the page scrolls
+ *   - the header moving up once the page scrolls
  *   - FAQ accordion (height + text lines), mega menus, mobile navigation, button icon slide
  *   - smooth mouse-wheel scrolling, like the template's Lenis setup
  * With prefers-reduced-motion everything is shown in its final state and nothing moves.
@@ -604,110 +604,6 @@
     });
   }
 
-  /* ---------- Hero image tabs: wipe between images every 4s ---------- */
-  function initHeroWipe() {
-    slice(document.querySelectorAll('[data-hero-wipe]')).forEach(function (root) {
-      var slides = slice(root.querySelectorAll('[data-hero-wipe-slide]'));
-      var tabs = slice(root.querySelectorAll('[data-hero-wipe-tab]'));
-      if (!slides.length || slides.length !== tabs.length) return;
-      var media = slides.map(function (s) {
-        return s.querySelector('[data-hero-wipe-media]');
-      });
-      var CLOSED = 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)';
-      var clip = function (p, down) {
-        var i = 100 * p;
-        return down
-          ? 'polygon(0% 0%, 100% 0%, 100% ' + i + '%, 0% ' + i + '%)'
-          : 'polygon(0% ' + (100 - i) + '%, 100% ' + (100 - i) + '%, 100% 100%, 0% 100%)';
-      };
-      var current = 0,
-        busy = false,
-        timer = null;
-      function settle(i, on) {
-        slides[i].style.zIndex = on ? '1' : '0';
-        slides[i].style.clipPath = on ? 'none' : CLOSED;
-      }
-      function select(next) {
-        tabs.forEach(function (t, i) {
-          var on = i === next;
-          t.setAttribute('data-state', on ? 'selected' : '');
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          t.tabIndex = on ? 0 : -1;
-        });
-      }
-      function schedule() {
-        clearTimeout(timer);
-        if (reduceMotion) return;
-        timer = setTimeout(function () {
-          show((current + 1) % slides.length, true);
-        }, 4000);
-      }
-      function show(next, auto) {
-        if (busy || next === current) return;
-        clearTimeout(timer);
-        var prev = current;
-        current = next;
-        select(next);
-        if (!canAnimate) {
-          slides.forEach(function (s, i) {
-            settle(i, i === next);
-          });
-          schedule();
-          return;
-        }
-        var down = auto || next > prev;
-        var v = down ? -8 : 8;
-        busy = true;
-        slides[prev].style.zIndex = '1';
-        slides[prev].style.clipPath = 'none';
-        slides[next].style.zIndex = '2';
-        slides[next].style.clipPath = clip(1, down);
-        var timing = { duration: 1150, easing: EASE.wipe };
-        var wipe = play(slides[next], [{ clipPath: clip(0, down) }, { clipPath: clip(1, down) }], timing);
-        if (media[next])
-          play(
-            media[next],
-            [{ transform: 'translateY(' + v + '%) scale(1.1)' }, { transform: 'translateY(0%) scale(1)' }],
-            timing,
-          );
-        var outgoing =
-          media[prev] &&
-          play(
-            media[prev],
-            [{ transform: 'translateY(0%) scale(1)' }, { transform: 'translateY(' + -0.4 * v + '%) scale(1.1)' }],
-            { duration: timing.duration, easing: timing.easing, fill: 'forwards' },
-          );
-        var finish = function () {
-          settle(next, true);
-          settle(prev, false);
-          if (outgoing) outgoing.cancel();
-          busy = false;
-          schedule();
-        };
-        if (wipe) wipe.onfinish = finish;
-        else finish();
-      }
-      slides.forEach(function (s, i) {
-        settle(i, i === 0);
-      });
-      select(0);
-      tabs.forEach(function (t, i) {
-        t.setAttribute('aria-label', 'Show image ' + (i + 1));
-        t.addEventListener('click', function () {
-          show(i, false);
-        });
-        t.addEventListener('keydown', function (e) {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          e.preventDefault();
-          var n = (current + (e.key === 'ArrowRight' ? 1 : slides.length - 1)) % slides.length;
-          show(n, false);
-          tabs[n].focus();
-        });
-      });
-      schedule();
-    });
-  }
-
   /* ---------- Smooth wheel scrolling (the template uses Lenis: lerp 0.1, wheel only) ----------
    * Mouse-wheel scrolling glides to its target; touch, keyboard and scrollbar stay native.
    * Off with prefers-reduced-motion, and for anything that scrolls on its own (menus, sidebar). */
@@ -1049,7 +945,6 @@
     initMegaMenu();
     initMobileNav();
     initFaq();
-    initHeroWipe();
     initCounters();
     initCharts();
     initFan();

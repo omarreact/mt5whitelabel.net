@@ -7,158 +7,43 @@
 
 const { html } = require('./html');
 
-// Hero: three dashboard screenshots that wipe from one to the next, with thumbnails as tabs.
-const heroScreens = html`<div
-  class="absolute top-[46%] left-1/2 hidden h-[808px] w-[720px] -translate-x-1/2 md:block lg:top-[14%] lg:bottom-[112px] lg:left-[110%] lg:w-[1190px] xl:left-[98%] 2xl:top-[12%] 2xl:left-[90%]"
-  data-ns-animate="true"
->
-  <div class="2xl:space-y-12 xl:space-y-10 space-y-5" data-hero-wipe="true">
-    <div
-      class="relative rounded-[20px] bg-white/30 p-2 shadow-[inset_0_0.797px_0_0_rgba(255,255,255,0.9)] backdrop-blur-[34px]"
-    >
-      <figure class="relative h-[500px] w-full overflow-hidden rounded-2xl 2xl:h-[590px]">
-        <div class="absolute inset-0 overflow-hidden z-[1]" data-hero-wipe-slide="true">
-          <img
-            alt="Broker dashboard with daily trading volume, clients by region and active accounts"
-            class="size-full object-cover absolute inset-0 text-transparent"
-            data-hero-wipe-media="true"
-            decoding="async"
-            height="793"
-            sizes="(min-width: 768px) 1174px, 1px"
-            src="/images/banners/dashboard-overview-1600.webp"
-            srcset="
-              /images/banners/dashboard-overview-640.webp   640w,
-              /images/banners/dashboard-overview-1080.webp 1080w,
-              /images/banners/dashboard-overview-1600.webp 1600w,
-              /images/banners/dashboard-overview-2400.webp 2400w
-            "
-            width="1600"
-          />
-        </div>
-        <div
-          class="absolute inset-0 overflow-hidden [clip-path:polygon(0%_0%,100%_0%,100%_0%,0%_0%)] z-0"
-          data-hero-wipe-slide="true"
-        >
-          <img
-            alt="Client accounts table in an MT5 back office"
-            class="size-full object-cover absolute inset-0 text-transparent"
-            data-hero-wipe-media="true"
-            decoding="async"
-            height="793"
-            loading="lazy"
-            sizes="(min-width: 768px) 1174px, 1px"
-            src="/images/banners/dashboard-accounts-1600.webp"
-            srcset="
-              /images/banners/dashboard-accounts-640.webp   640w,
-              /images/banners/dashboard-accounts-1080.webp 1080w,
-              /images/banners/dashboard-accounts-1600.webp 1600w,
-              /images/banners/dashboard-accounts-2400.webp 2400w
-            "
-            width="1600"
-          />
-        </div>
-        <div
-          class="absolute inset-0 overflow-hidden [clip-path:polygon(0%_0%,100%_0%,100%_0%,0%_0%)] z-0"
-          data-hero-wipe-slide="true"
-        >
-          <img
-            alt="Payments overview with deposits, withdrawals and approved requests"
-            class="size-full object-cover absolute inset-0 text-transparent"
-            data-hero-wipe-media="true"
-            decoding="async"
-            height="793"
-            loading="lazy"
-            sizes="(min-width: 768px) 1174px, 1px"
-            src="/images/banners/dashboard-payments-1600.webp"
-            srcset="
-              /images/banners/dashboard-payments-640.webp   640w,
-              /images/banners/dashboard-payments-1080.webp 1080w,
-              /images/banners/dashboard-payments-1600.webp 1600w,
-              /images/banners/dashboard-payments-2400.webp 2400w
-            "
-            width="1600"
-          />
-        </div>
-      </figure>
-    </div>
-    <div
-      class="flex h-[146px] w-full max-w-[570px] items-center gap-x-1.5 rounded-xl border border-white p-2"
-      role="tablist"
-    >
-      <button
-        aria-selected="true"
-        class="relative size-full flex-1 cursor-pointer overflow-hidden rounded-sm after:absolute after:inset-0 after:bg-white/60 after:opacity-100 after:transition-opacity after:duration-300 after:content-[''] data-[state=selected]:after:opacity-0"
-        data-hero-wipe-tab="true"
-        data-state="selected"
-        role="tab"
-        type="button"
-      >
-        <img
-          alt=""
-          class="size-full object-cover absolute inset-0 text-transparent"
-          decoding="async"
-          height="793"
-          loading="lazy"
-          sizes="180px"
-          src="/images/banners/dashboard-overview-1600.webp"
-          srcset="
-            /images/banners/dashboard-overview-640.webp   640w,
-            /images/banners/dashboard-overview-1080.webp 1080w,
-            /images/banners/dashboard-overview-1600.webp 1600w,
-            /images/banners/dashboard-overview-2400.webp 2400w
-          "
-          width="1600"
-        /></button
-      ><button
-        aria-selected="false"
-        class="relative size-full flex-1 cursor-pointer overflow-hidden rounded-sm after:absolute after:inset-0 after:bg-white/60 after:opacity-100 after:transition-opacity after:duration-300 after:content-[''] data-[state=selected]:after:opacity-0"
-        data-hero-wipe-tab="true"
-        data-state=""
-        role="tab"
-        type="button"
-      >
-        <img
-          alt=""
-          class="size-full object-cover absolute inset-0 text-transparent"
-          decoding="async"
-          height="793"
-          loading="lazy"
-          sizes="180px"
-          src="/images/banners/dashboard-accounts-1600.webp"
-          srcset="
-            /images/banners/dashboard-accounts-640.webp   640w,
-            /images/banners/dashboard-accounts-1080.webp 1080w,
-            /images/banners/dashboard-accounts-1600.webp 1600w,
-            /images/banners/dashboard-accounts-2400.webp 2400w
-          "
-          width="1600"
-        /></button
-      ><button
-        aria-selected="false"
-        class="relative size-full flex-1 cursor-pointer overflow-hidden rounded-sm after:absolute after:inset-0 after:bg-white/60 after:opacity-100 after:transition-opacity after:duration-300 after:content-[''] data-[state=selected]:after:opacity-0"
-        data-hero-wipe-tab="true"
-        data-state=""
-        role="tab"
-        type="button"
-      >
-        <img
-          alt=""
-          class="size-full object-cover absolute inset-0 text-transparent"
-          decoding="async"
-          height="793"
-          loading="lazy"
-          sizes="180px"
-          src="/images/banners/dashboard-payments-1600.webp"
-          srcset="
-            /images/banners/dashboard-payments-640.webp   640w,
-            /images/banners/dashboard-payments-1080.webp 1080w,
-            /images/banners/dashboard-payments-1600.webp 1600w,
-            /images/banners/dashboard-payments-2400.webp 2400w
-          "
-          width="1600"
-        />
-      </button>
-    </div>
+// Hero: a large dashboard screenshot with a smaller one overlapping its lower left corner, both
+// in frosted frames. Shown from the md breakpoint up.
+const screenshot = (name, alt, sizes, cls) =>
+  html`<img
+    alt="${alt}"
+    class="${cls}"
+    decoding="async"
+    height="793"
+    sizes="${sizes}"
+    src="/images/banners/${name}-1600.webp"
+    srcset="
+      /images/banners/${name}-640.webp   640w,
+      /images/banners/${name}-1080.webp 1080w,
+      /images/banners/${name}-1600.webp 1600w,
+      /images/banners/${name}-2400.webp 2400w
+    "
+    width="1600"
+  />`;
+
+const heroScreens = html`<div class="relative hidden md:block lg:col-span-6 lg:-mr-[18%]" data-ns-animate="true">
+  <div class="rounded-[22px] bg-white/10 p-2 shadow-[0_40px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 backdrop-blur">
+    ${screenshot(
+      'dashboard-overview',
+      'Broker dashboard with daily trading volume, clients by region and active accounts',
+      '(min-width: 1024px) 60vw, (min-width: 768px) 90vw, 1px',
+      'block w-full rounded-2xl',
+    )}
+  </div>
+  <div
+    class="absolute -bottom-12 -left-3 w-[52%] rounded-[18px] bg-white/10 p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.4)] ring-1 ring-white/25 backdrop-blur lg:-left-12"
+  >
+    ${screenshot(
+      'dashboard-payments',
+      'Payments overview with deposits, withdrawals and approved requests',
+      '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 1px',
+      'block w-full rounded-xl',
+    )}
   </div>
 </div>`;
 

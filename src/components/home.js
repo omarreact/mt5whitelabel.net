@@ -2,8 +2,8 @@
  * Sections of the home page (src/pages/index.js). The text comes from the page source; the
  * illustrations are in home-art.js.
  *
- *   homeHero        banner: label, heading, one short sentence, buttons, three highlights and the
- *                   dashboard screenshots
+ *   homeHero        dark teal banner: label, heading, one short sentence, buttons, three highlights
+ *                   and two dashboard screenshots
  *   whyMt5          heading with text and a button, then four cards with an illustration each
  *   processSteps    heading and button, then numbered steps that turn dark on hover
  *   benefits        centred heading and button, then the cards of benefitsBento()
@@ -122,61 +122,82 @@ function stepCard({ title, text }, index) {
 /*
  *   homeHero({
  *     badge: { text: 'MT5 White Label', link: { label: 'Learn more', href: '/pages/mt5-white-label.html' } },
- *     title: 'MT5 White Label Solution for Forex Brokers',
+ *     title: 'MT5 White Label Solution for',
+ *     accent: 'Forex Brokers',           // optional ending of the heading in lime
  *     lead: 'One or two short sentences.',
  *     buttons: [{ label: 'Get Started', href: '...' }, { label: 'Learn More', href: '...' }],
  *     highlights: ['Your Brand Everywhere', ...],
  *   })
+ *
+ * Dark teal banner with the brand wave artwork: the text on the left, the dashboard screenshots
+ * on the right (below the text on tablets, left out on phones).
  */
-function homeHero({ badge, title, lead, buttons, highlights }) {
+function homeHero({ badge, title, accent, lead, buttons, highlights }) {
   return html`<section
     aria-labelledby="page-title"
-    class="relative h-auto overflow-hidden bg-[url(../images/banners/hero-gradient.webp)] bg-cover bg-center bg-no-repeat pt-[150px] pb-[60px] md:h-[1530px] md:pb-[120px] lg:h-[950px] lg:pt-[200px] xl:h-[940px] xl:pb-[80px] 2xl:h-[1050px] 2xl:pb-[180px]"
+    class="relative overflow-hidden bg-background-15 pt-[140px] pb-[80px] md:pb-[120px] lg:pt-[190px] lg:pb-[130px]"
   >
-    <div class="main-container lg:pt-[80px] 2xl:pt-[131px]">
-      <div class="space-y-10 xl:space-y-14">
-        <div class="space-y-5">
-          <div class="flex justify-center lg:justify-start" data-ns-animate="true">
-            <span class="rounded-full bg-white px-4 py-1.5 font-inter-tight text-tagline-3 text-secondary"
-              >${badge.text}
-              <a class="text-background-15 underline" href="${badge.link.href}">${badge.link.label}</a></span
-            >
-          </div>
-          <div class="mx-auto space-y-5 text-center lg:mx-0 lg:max-w-[500px] lg:text-left xl:max-w-[660px]">
-            <h1 class="font-medium" data-text-reveal="true" id="page-title">${title}</h1>
-            <p class="mx-auto max-w-[520px] text-tagline-lg text-secondary lg:mx-0" data-text-reveal="true">${lead}</p>
-          </div>
-        </div>
-        <div class="space-y-5">
-          <div
-            class="flex flex-col items-center justify-center gap-y-5 md:flex-row md:items-start md:gap-x-5 lg:justify-start"
-            data-ns-animate="true"
+    <img
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-y-0 right-0 h-full w-full object-cover opacity-70 lg:w-[75%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
+      decoding="async"
+      height="1000"
+      src="/images/banners/abstract-teal-waves.webp"
+      width="1000"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-linear-to-r from-background-15 via-background-15/90 to-background-15/20"
+    ></div>
+    <div class="main-container relative grid items-center gap-16 lg:grid-cols-12">
+      <div class="space-y-7 text-center lg:col-span-6 lg:text-left">
+        <div data-ns-animate="true">
+          <span
+            class="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-inter-tight text-tagline-3 text-white"
+            >${badge.text} <a class="text-ns-green underline" href="${badge.link.href}">${badge.link.label}</a></span
           >
-            ${buttons.map((link, i) =>
-              button({
-                ...link,
-                variant: i === 0 ? 'dark' : 'light',
-                wrap: 'inline-block w-[80%] md:w-auto',
-                width: 'w-full md:w-auto',
-              }),
-            )}
-          </div>
-          <div
-            class="flex flex-col items-center justify-center gap-y-5 md:flex-row md:flex-wrap md:items-start md:gap-x-6 md:gap-y-3 lg:max-w-[500px] lg:justify-start xl:max-w-[660px]"
-            data-ns-animate="true"
-          >
-            ${highlights.map(
-              (item) =>
-                html`<div class="flex items-center gap-x-1">
-                  <span class="size-2.5 rounded-full bg-secondary/20"></span>
-                  <p class="font-inter-tight text-tagline-2 text-secondary italic">${item}</p>
-                </div>`,
-            )}
-          </div>
         </div>
+        <h1 class="font-medium text-white" data-text-reveal="true" id="page-title">
+          ${title}${accent && html` <span class="text-ns-green">${accent}</span>`}
+        </h1>
+        <p class="mx-auto max-w-[540px] text-tagline-lg text-white/80 lg:mx-0" data-text-reveal="true">${lead}</p>
+        <div
+          class="flex flex-col items-center justify-center gap-y-4 md:flex-row md:gap-x-4 lg:justify-start"
+          data-ns-animate="true"
+        >
+          ${buttons.map((link, i) =>
+            button({
+              ...link,
+              variant: i === 0 ? 'green' : 'light',
+              wrap: 'inline-block w-[80%] md:w-auto',
+              width: 'w-full md:w-auto',
+            }),
+          )}
+        </div>
+        <ul class="mx-auto flex max-w-max flex-col gap-3 text-left lg:mx-0" data-ns-animate="true">
+          ${highlights.map(
+            (item) =>
+              html`<li class="flex items-center gap-3 text-tagline-1 text-white/90">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-ns-green" aria-hidden="true"
+                  ><svg
+                    class="size-3.5 text-background-15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="3"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                ></span>
+                ${item}
+              </li>`,
+          )}
+        </ul>
       </div>
+      ${art.heroScreens}
     </div>
-    ${art.heroScreens}
   </section>`;
 }
 
