@@ -48,7 +48,7 @@ function footer() {
           <div class="max-w-[306px]">
             <figure>
               <img
-                src="/images/brand/logo-dark.svg"
+                src="/images/brand/mt5wl-logo.webp"
                 alt="MT5 White Label"
                 width="200"
                 height="44"

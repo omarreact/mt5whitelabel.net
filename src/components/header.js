@@ -155,7 +155,7 @@ function headerBar(current) {
         <div>
           <a href="/index.html" ${currentAttr('/index.html', current)}
             ><figure class="hidden lg:block">
-              <img src="/images/brand/logo-light.svg" alt="MT5 White Label" width="200" height="44" decoding="async" />
+              <img src="/images/brand/mt5wl-logo.webp" alt="MT5 White Label" width="200" height="44" decoding="async" />
             </figure>
             <figure class="block max-w-[44px] lg:hidden">
               <img
