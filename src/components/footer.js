@@ -39,7 +39,7 @@ function footer() {
       decoding="async"
       height="44"
       loading="lazy"
-      src="/images/brand/logo-mark-dark.svg"
+      src="/images/brand/mt5wl-mark.webp"
       width="44"
     />
     <div class="main-container px-5">

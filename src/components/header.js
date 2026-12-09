@@ -160,7 +160,7 @@ function headerBar(current) {
             <figure class="block max-w-[44px] lg:hidden">
               <img
                 class="block w-full"
-                src="/images/brand/logo-mark.svg"
+                src="/images/brand/mt5wl-mark.webp"
                 alt="MT5 White Label"
                 width="44"
                 height="44"
@@ -291,7 +291,7 @@ function mobileNav(current) {
           <a class="block w-full max-w-[44px]" ${currentAttr('/index.html', current)} href="/index.html"
             ><img
               class="size-full object-cover"
-              src="/images/brand/logo-mark.svg"
+              src="/images/brand/mt5wl-mark.webp"
               alt="MT5 White Label"
               width="44"
               height="44"
