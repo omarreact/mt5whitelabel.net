@@ -13,27 +13,27 @@
 
 @theme {
   --font-inter-tight: 'Inter Tight', 'Inter Tight Fallback';
-  --color-primary-500: #864ffe;
-  --color-primary-600: #7c31f6;
-  --color-secondary: #1a1a1c;
-  --color-accent: #fcfcfc;
-  --color-background-1: #fcfcfd;
-  --color-background-2: #f9fafb;
-  --color-background-3: #f4f5f8;
-  --color-background-4: #f0f2f6;
-  --color-background-8: #070b10;
-  --color-background-13: #f2f5fa;
-  --color-background-14: #0d0d12;
-  --color-background-15: #045f64;
-  --color-stroke-1: #dfe4eb;
-  --color-stroke-2: #e3e7ed;
-  --color-stroke-3: #d7dde5;
-  --color-stroke-4: #eceff4;
+  --color-primary-500: #10B981;
+  --color-primary-600: #059669;
+  --color-secondary: #F8FAFC;
+  --color-accent: #F8FAFC;
+  --color-background-1: #0F172A;
+  --color-background-2: #111C2E;
+  --color-background-3: #162337;
+  --color-background-4: #1E293B;
+  --color-background-8: #020617;
+  --color-background-13: #020617;
+  --color-background-14: #94A3B8;
+  --color-background-15: #020617;
+  --color-stroke-1: #334155;
+  --color-stroke-2: #334155;
+  --color-stroke-3: #475569;
+  --color-stroke-4: #1E293B;
   --color-stroke-9: var(--color-background-8);
-  --color-ns-yellow: #f9eb57;
-  --color-ns-green: #c6f56f;
-  --color-ns-red: #ffb9a2;
-  --color-ns-cyan: #83e7ee;
+  --color-ns-yellow: #3B82F6;
+  --color-ns-green: #10B981;
+  --color-ns-red: #F87171;
+  --color-ns-cyan: #06B6D4;
   --text-heading-1: 4.25rem;
   --text-heading-1--line-height: 110%;
   --text-heading-2: 3.25rem;
@@ -312,5 +312,54 @@
   font-family: site-icons !important;
   &::before {
     content: --value(--ns-shape-*);
+  }
+}
+
+
+/* MT5WL institutional fintech brand layer */
+:root {
+  color-scheme: dark;
+  --color-primary-500: #10B981;
+  --color-primary-600: #059669;
+  --color-secondary: #F8FAFC;
+  --color-accent: #F8FAFC;
+  --color-background-1: #0F172A;
+  --color-background-2: #111C2E;
+  --color-background-3: #162337;
+  --color-background-4: #1E293B;
+  --color-background-8: #020617;
+  --color-background-13: #020617;
+  --color-background-14: #94A3B8;
+  --color-background-15: #020617;
+  --color-stroke-1: #334155;
+  --color-stroke-2: #334155;
+  --color-stroke-3: #475569;
+  --color-stroke-4: #1E293B;
+  --color-ns-yellow: #3B82F6;
+  --color-ns-green: #10B981;
+  --color-ns-red: #F87171;
+  --color-ns-cyan: #06B6D4;
+}
+html { background: #020617; scroll-behavior: smooth; }
+body { background: #020617; color: #F8FAFC; }
+main { background: #020617; }
+h1, h2, h3, h4, h5, h6 {
+  color: #F8FAFC !important;
+  letter-spacing: -0.035em;
+}
+h1 { font-size: clamp(2.35rem, 5.1vw, 4.75rem) !important; line-height: 1.06 !important; }
+h2 { font-size: clamp(1.85rem, 3.8vw, 3.35rem) !important; line-height: 1.12 !important; }
+h3 { font-size: clamp(1.35rem, 2.6vw, 2.25rem) !important; line-height: 1.2 !important; }
+[class*="bg-white"] { background-color: rgb(15 23 42 / 0.97) !important; }
+[class~="text-black"] { color: #F8FAFC !important; }
+:focus-visible { outline: 2px solid #06B6D4; outline-offset: 3px; }
+::selection { background: #10B981; color: #020617; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
