@@ -690,5 +690,6 @@
       "destination": "/pages/risk-disclosure.html",
       "permanent": true
     }
-  ]
+  ],
+  "outputDirectory": "."
 }
