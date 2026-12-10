@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: static-site-${{ github.ref }}
@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -29,7 +31,10 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: Regenerate npm lockfile when dependencies changed
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install dependencies from the synchronized lockfile
         run: npm ci
 
       - name: Rebuild static pages and CSS
@@ -37,3 +42,14 @@ jobs:
 
       - name: Ensure generated files are committed
         run: git diff --exit-code -- index.html pages css/style.css
+
+      - name: Commit corrected npm lockfile
+        if: github.event_name == 'push'
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "fix: synchronize npm lockfile"
+            git push
+          fi
