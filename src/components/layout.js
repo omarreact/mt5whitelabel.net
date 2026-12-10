@@ -54,10 +54,9 @@ function layout(page) {
         />
         <link rel="stylesheet" href="/css/style.css" />
         <link rel="manifest" href="/data/site.webmanifest" />
+        <link rel="icon" href="/images/brand/logo-mark-dark.webp" type="image/webp" sizes="any" />
         <link rel="icon" href="/images/icons/favicon.ico" type="image/x-icon" />
-        <link rel="icon" href="/images/icons/favicon.svg" type="image/svg+xml" sizes="any" />
-        <link rel="icon" href="/images/icons/favicon-96x96.png" type="image/png" sizes="96x96" />
-        <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png" sizes="180x180" />
+        <link rel="apple-touch-icon" href="/images/brand/logo-mark-dark.webp" sizes="180x180" />
         <script>
           document.documentElement.classList.add('mt5wl-js');
         </script>

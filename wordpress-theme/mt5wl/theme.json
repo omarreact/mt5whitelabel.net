@@ -1,0 +1,158 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "1290px",
+      "wideSize": "1440px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "background-15", "color": "#045f64", "name": "Brand Teal" },
+        { "slug": "secondary", "color": "#1a1a1c", "name": "Secondary Dark" },
+        { "slug": "background-14", "color": "#0d0d12", "name": "Ink Dark" },
+        { "slug": "background-8", "color": "#070b10", "name": "Deep Slate" },
+        { "slug": "accent", "color": "#fcfcfc", "name": "Accent Light" },
+        { "slug": "background-13", "color": "#f2f5fa", "name": "Canvas Blue Grey" },
+        { "slug": "background-1", "color": "#fcfcfd", "name": "Surface 1" },
+        { "slug": "background-2", "color": "#f9fafb", "name": "Surface 2" },
+        { "slug": "background-3", "color": "#f4f5f8", "name": "Surface 3" },
+        { "slug": "background-4", "color": "#f0f2f6", "name": "Surface 4" },
+        { "slug": "stroke-1", "color": "#dfe4eb", "name": "Stroke 1" },
+        { "slug": "stroke-2", "color": "#e3e7ed", "name": "Stroke 2" },
+        { "slug": "stroke-3", "color": "#d7dde5", "name": "Stroke 3" },
+        { "slug": "ns-green", "color": "#c6f56f", "name": "Lime Green" },
+        { "slug": "ns-cyan", "color": "#83e7ee", "name": "Cyan" },
+        { "slug": "ns-yellow", "color": "#f9eb57", "name": "Yellow" },
+        { "slug": "ns-red", "color": "#ffb9a2", "name": "Coral" },
+        { "slug": "primary-500", "color": "#864ffe", "name": "Violet 500" },
+        { "slug": "primary-600", "color": "#7c31f6", "name": "Violet 600" },
+        { "slug": "white", "color": "#ffffff", "name": "White" },
+        { "slug": "black", "color": "#000000", "name": "Black" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "name": "Inter Tight",
+          "slug": "inter-tight",
+          "fontFamily": "\"Inter Tight\", \"Inter Tight Fallback\", sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Inter Tight",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/ab57efd000576a30-s.p.3fofz6dws3mg0.woff2"]
+            },
+            {
+              "fontFamily": "Inter Tight",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/b8d1f0a88dfecec3-s.1e3bxj0ebt1gg.woff2"]
+            },
+            {
+              "fontFamily": "Inter Tight",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/13ae3e01af63c0ce-s.35p9_4tnsm_o4.woff2"]
+            },
+            {
+              "fontFamily": "Inter Tight",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/0ee4b8f05dcd9fee-s.1q0qwmqzyniyk.woff2"]
+            },
+            {
+              "fontFamily": "Inter Tight",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/9eba4caf7edd2921-s.02gir8avbbwr_.woff2"]
+            },
+            {
+              "fontFamily": "Inter Tight",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/f6752bd2263820da-s.3hqxvms4e79hg.woff2"]
+            },
+            {
+              "fontFamily": "Inter Tight",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/f285987c35230861-s.1xbprfp_s2_ea.woff2"]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "tagline-3", "size": "0.75rem", "name": "Tagline 3" },
+        { "slug": "tagline-2", "size": "0.875rem", "name": "Tagline 2" },
+        { "slug": "tagline-1", "size": "1rem", "name": "Tagline 1" },
+        { "slug": "tagline-lg", "size": "1.125rem", "name": "Tagline Large" },
+        { "slug": "heading-6", "size": "1.25rem", "name": "Heading 6" },
+        { "slug": "heading-5", "size": "1.5rem", "name": "Heading 5" },
+        { "slug": "heading-4", "size": "2rem", "name": "Heading 4" },
+        { "slug": "heading-3", "size": "2.5rem", "name": "Heading 3" },
+        { "slug": "heading-2", "size": "3.25rem", "name": "Heading 2" },
+        { "slug": "heading-1", "size": "4.25rem", "name": "Heading 1" }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--background-13)",
+      "text": "var(--wp--preset--color--background-14)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--inter-tight)",
+      "fontSize": "var(--wp--preset--font-size--tagline-1)",
+      "lineHeight": "1.5"
+    },
+    "elements": {
+      "heading": {
+        "color": {
+          "text": "var(--wp--preset--color--black)"
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--inter-tight)",
+          "fontWeight": "400"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--background-15)"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    }
+  ],
+  "customTemplates": [
+    {
+      "name": "page-blank",
+      "title": "Full-Bleed Pattern Page",
+      "postTypes": ["page"]
+    }
+  ]
+}

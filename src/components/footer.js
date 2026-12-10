@@ -51,8 +51,7 @@ function footer() {
                 src="/images/brand/logo-light.webp"
                 alt="MT5 White Label"
                 width="200"
-                height="59"
-                class="h-auto w-[200px]"
+                height="58"
                 loading="lazy"
                 decoding="async"
               />

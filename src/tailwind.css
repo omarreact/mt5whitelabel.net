@@ -8,6 +8,8 @@
 @import 'tailwindcss' source(none);
 @source "../index.html";
 @source "../pages/*.html";
+@source "../wordpress-theme/mt5wl/templates/*.html";
+@source "../wordpress-theme/mt5wl/patterns/*.php";
 @source "./**/*.js";
 @source "../js/main.js";
 

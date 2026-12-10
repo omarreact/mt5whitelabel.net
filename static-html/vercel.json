@@ -1,0 +1,694 @@
+{
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/pages/about-us.html",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/pages/about-us.html",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/index.html",
+      "destination": "/pages/about-us.html",
+      "permanent": true
+    },
+    {
+      "source": "/advisory-consultation",
+      "destination": "/pages/advisory-consultation.html",
+      "permanent": true
+    },
+    {
+      "source": "/advisory-consultation/",
+      "destination": "/pages/advisory-consultation.html",
+      "permanent": true
+    },
+    {
+      "source": "/advisory-consultation/index.html",
+      "destination": "/pages/advisory-consultation.html",
+      "permanent": true
+    },
+    {
+      "source": "/b-book",
+      "destination": "/pages/b-book.html",
+      "permanent": true
+    },
+    {
+      "source": "/b-book/",
+      "destination": "/pages/b-book.html",
+      "permanent": true
+    },
+    {
+      "source": "/b-book/index.html",
+      "destination": "/pages/b-book.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/pages/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/pages/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/pages/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/broker-client-support",
+      "destination": "/pages/broker-client-support.html",
+      "permanent": true
+    },
+    {
+      "source": "/broker-client-support/",
+      "destination": "/pages/broker-client-support.html",
+      "permanent": true
+    },
+    {
+      "source": "/broker-client-support/index.html",
+      "destination": "/pages/broker-client-support.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/abu-dhabi-adgm",
+      "destination": "/pages/company-formation-abu-dhabi-adgm.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/abu-dhabi-adgm/",
+      "destination": "/pages/company-formation-abu-dhabi-adgm.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/abu-dhabi-adgm/index.html",
+      "destination": "/pages/company-formation-abu-dhabi-adgm.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/australia-asic",
+      "destination": "/pages/company-formation-australia-asic.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/australia-asic/",
+      "destination": "/pages/company-formation-australia-asic.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/australia-asic/index.html",
+      "destination": "/pages/company-formation-australia-asic.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/belize-ifsc",
+      "destination": "/pages/company-formation-belize-ifsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/belize-ifsc/",
+      "destination": "/pages/company-formation-belize-ifsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/belize-ifsc/index.html",
+      "destination": "/pages/company-formation-belize-ifsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/comoros-aofa",
+      "destination": "/pages/company-formation-comoros-aofa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/comoros-aofa/",
+      "destination": "/pages/company-formation-comoros-aofa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/comoros-aofa/index.html",
+      "destination": "/pages/company-formation-comoros-aofa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/cyprus-cysec",
+      "destination": "/pages/company-formation-cyprus-cysec.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/cyprus-cysec/",
+      "destination": "/pages/company-formation-cyprus-cysec.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/cyprus-cysec/index.html",
+      "destination": "/pages/company-formation-cyprus-cysec.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/dubai-dfsa",
+      "destination": "/pages/company-formation-dubai-dfsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/dubai-dfsa/",
+      "destination": "/pages/company-formation-dubai-dfsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/dubai-dfsa/index.html",
+      "destination": "/pages/company-formation-dubai-dfsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/malaysia-lfsa",
+      "destination": "/pages/company-formation-malaysia-lfsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/malaysia-lfsa/",
+      "destination": "/pages/company-formation-malaysia-lfsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/malaysia-lfsa/index.html",
+      "destination": "/pages/company-formation-malaysia-lfsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/mauritius-fsc",
+      "destination": "/pages/company-formation-mauritius-fsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/mauritius-fsc/",
+      "destination": "/pages/company-formation-mauritius-fsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/mauritius-fsc/index.html",
+      "destination": "/pages/company-formation-mauritius-fsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/seychelles-fsa",
+      "destination": "/pages/company-formation-seychelles-fsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/seychelles-fsa/",
+      "destination": "/pages/company-formation-seychelles-fsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/seychelles-fsa/index.html",
+      "destination": "/pages/company-formation-seychelles-fsa.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/st-lucia-fsra",
+      "destination": "/pages/company-formation-st-lucia-fsra.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/st-lucia-fsra/",
+      "destination": "/pages/company-formation-st-lucia-fsra.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/st-lucia-fsra/index.html",
+      "destination": "/pages/company-formation-st-lucia-fsra.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/uk-fca",
+      "destination": "/pages/company-formation-uk-fca.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/uk-fca/",
+      "destination": "/pages/company-formation-uk-fca.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/uk-fca/index.html",
+      "destination": "/pages/company-formation-uk-fca.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/vanuatu-vfsc",
+      "destination": "/pages/company-formation-vanuatu-vfsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/vanuatu-vfsc/",
+      "destination": "/pages/company-formation-vanuatu-vfsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation/vanuatu-vfsc/index.html",
+      "destination": "/pages/company-formation-vanuatu-vfsc.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-logo-design",
+      "destination": "/pages/company-logo-design.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-logo-design/",
+      "destination": "/pages/company-logo-design.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-logo-design/index.html",
+      "destination": "/pages/company-logo-design.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/pages/contact-us.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/pages/contact-us.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/index.html",
+      "destination": "/pages/contact-us.html",
+      "permanent": true
+    },
+    {
+      "source": "/digital-marketing",
+      "destination": "/pages/digital-marketing.html",
+      "permanent": true
+    },
+    {
+      "source": "/digital-marketing/",
+      "destination": "/pages/digital-marketing.html",
+      "permanent": true
+    },
+    {
+      "source": "/digital-marketing/index.html",
+      "destination": "/pages/digital-marketing.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-crm",
+      "destination": "/pages/forex-crm.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-crm/",
+      "destination": "/pages/forex-crm.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-crm/index.html",
+      "destination": "/pages/forex-crm.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-hosting",
+      "destination": "/pages/forex-hosting.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-hosting/",
+      "destination": "/pages/forex-hosting.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-hosting/index.html",
+      "destination": "/pages/forex-hosting.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-liquidity-bridge",
+      "destination": "/pages/forex-liquidity-bridge.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-liquidity-bridge/",
+      "destination": "/pages/forex-liquidity-bridge.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-liquidity-bridge/index.html",
+      "destination": "/pages/forex-liquidity-bridge.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-psp",
+      "destination": "/pages/forex-psp.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-psp/",
+      "destination": "/pages/forex-psp.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-psp/index.html",
+      "destination": "/pages/forex-psp.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-signals",
+      "destination": "/pages/forex-signals.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-signals/",
+      "destination": "/pages/forex-signals.html",
+      "permanent": true
+    },
+    {
+      "source": "/forex-signals/index.html",
+      "destination": "/pages/forex-signals.html",
+      "permanent": true
+    },
+    {
+      "source": "/full-license-acquisition",
+      "destination": "/pages/full-license-acquisition.html",
+      "permanent": true
+    },
+    {
+      "source": "/full-license-acquisition/",
+      "destination": "/pages/full-license-acquisition.html",
+      "permanent": true
+    },
+    {
+      "source": "/full-license-acquisition/index.html",
+      "destination": "/pages/full-license-acquisition.html",
+      "permanent": true
+    },
+    {
+      "source": "/license-renewal-maintenance",
+      "destination": "/pages/license-renewal-maintenance.html",
+      "permanent": true
+    },
+    {
+      "source": "/license-renewal-maintenance/",
+      "destination": "/pages/license-renewal-maintenance.html",
+      "permanent": true
+    },
+    {
+      "source": "/license-renewal-maintenance/index.html",
+      "destination": "/pages/license-renewal-maintenance.html",
+      "permanent": true
+    },
+    {
+      "source": "/liquidity-provider",
+      "destination": "/pages/liquidity-provider.html",
+      "permanent": true
+    },
+    {
+      "source": "/liquidity-provider/",
+      "destination": "/pages/liquidity-provider.html",
+      "permanent": true
+    },
+    {
+      "source": "/liquidity-provider/index.html",
+      "destination": "/pages/liquidity-provider.html",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-trading-app",
+      "destination": "/pages/mobile-trading-app.html",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-trading-app/",
+      "destination": "/pages/mobile-trading-app.html",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-trading-app/index.html",
+      "destination": "/pages/mobile-trading-app.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt4-grey-label",
+      "destination": "/pages/mt4-grey-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt4-grey-label/",
+      "destination": "/pages/mt4-grey-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt4-grey-label/index.html",
+      "destination": "/pages/mt4-grey-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt4-white-label",
+      "destination": "/pages/mt4-white-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt4-white-label/",
+      "destination": "/pages/mt4-white-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt4-white-label/index.html",
+      "destination": "/pages/mt4-white-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt5-grey-label",
+      "destination": "/pages/mt5-grey-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt5-grey-label/",
+      "destination": "/pages/mt5-grey-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt5-grey-label/index.html",
+      "destination": "/pages/mt5-grey-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt5-white-label",
+      "destination": "/pages/mt5-white-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt5-white-label/",
+      "destination": "/pages/mt5-white-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/mt5-white-label/index.html",
+      "destination": "/pages/mt5-white-label.html",
+      "permanent": true
+    },
+    {
+      "source": "/pamm-mam",
+      "destination": "/pages/pamm-mam.html",
+      "permanent": true
+    },
+    {
+      "source": "/pamm-mam/",
+      "destination": "/pages/pamm-mam.html",
+      "permanent": true
+    },
+    {
+      "source": "/pamm-mam/index.html",
+      "destination": "/pages/pamm-mam.html",
+      "permanent": true
+    },
+    {
+      "source": "/payment-gateway-integration",
+      "destination": "/pages/payment-gateway-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/payment-gateway-integration/",
+      "destination": "/pages/payment-gateway-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/payment-gateway-integration/index.html",
+      "destination": "/pages/payment-gateway-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/plugins",
+      "destination": "/pages/plugins.html",
+      "permanent": true
+    },
+    {
+      "source": "/plugins/",
+      "destination": "/pages/plugins.html",
+      "permanent": true
+    },
+    {
+      "source": "/plugins/index.html",
+      "destination": "/pages/plugins.html",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-management",
+      "destination": "/pages/social-media-management.html",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-management/",
+      "destination": "/pages/social-media-management.html",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-management/index.html",
+      "destination": "/pages/social-media-management.html",
+      "permanent": true
+    },
+    {
+      "source": "/web-trading-platform",
+      "destination": "/pages/web-trading-platform.html",
+      "permanent": true
+    },
+    {
+      "source": "/web-trading-platform/",
+      "destination": "/pages/web-trading-platform.html",
+      "permanent": true
+    },
+    {
+      "source": "/web-trading-platform/index.html",
+      "destination": "/pages/web-trading-platform.html",
+      "permanent": true
+    },
+    {
+      "source": "/website-development",
+      "destination": "/pages/website-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/website-development/",
+      "destination": "/pages/website-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/website-development/index.html",
+      "destination": "/pages/website-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/website-seo",
+      "destination": "/pages/website-seo.html",
+      "permanent": true
+    },
+    {
+      "source": "/website-seo/",
+      "destination": "/pages/website-seo.html",
+      "permanent": true
+    },
+    {
+      "source": "/website-seo/index.html",
+      "destination": "/pages/website-seo.html",
+      "permanent": true
+    },
+    {
+      "source": "/images/aPD-K55xUNkB2D2X_og-image.jpg",
+      "destination": "/images/brand/og-image.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/banners/apd-k55xunkb2d2x-og-image.jpg",
+      "destination": "/images/brand/og-image.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/data/site.webmanifest.webmanifest",
+      "destination": "/data/site.webmanifest",
+      "permanent": true
+    },
+    {
+      "source": "/packages",
+      "destination": "/pages/packages.html",
+      "permanent": true
+    },
+    {
+      "source": "/packages/",
+      "destination": "/pages/packages.html",
+      "permanent": true
+    },
+    {
+      "source": "/packages/index.html",
+      "destination": "/pages/packages.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/pages/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/pages/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/index.html",
+      "destination": "/pages/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/pages/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions/",
+      "destination": "/pages/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions/index.html",
+      "destination": "/pages/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/pages/cookie-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy/",
+      "destination": "/pages/cookie-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy/index.html",
+      "destination": "/pages/cookie-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/risk-disclosure",
+      "destination": "/pages/risk-disclosure.html",
+      "permanent": true
+    },
+    {
+      "source": "/risk-disclosure/",
+      "destination": "/pages/risk-disclosure.html",
+      "permanent": true
+    },
+    {
+      "source": "/risk-disclosure/index.html",
+      "destination": "/pages/risk-disclosure.html",
+      "permanent": true
+    }
+  ]
+}

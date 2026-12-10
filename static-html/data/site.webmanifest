@@ -1,0 +1,17 @@
+{
+  "name": "MT5 White Label",
+  "short_name": "MT5 White Label",
+  "description": "MT5 white label solutions, trading technology and licensing support for forex brokers.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#045f64",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/images/brand/logo-mark-dark.webp",
+      "sizes": "1024x1024",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
     "build:pages": "node scripts/build.js",
     "build:css": "tailwindcss -i src/tailwind.css -o css/style.css --minify",
     "build:site": "npm run build:pages && npm run build:css",
+    "build:bundles": "node scripts/build-bundles.js",
     "watch:css": "tailwindcss -i src/tailwind.css -o css/style.css --watch",
     "format": "prettier --write --log-level warn src scripts js/main.js index.html \"pages/*.html\"",
     "check": "prettier --check src scripts js/main.js index.html \"pages/*.html\"",
