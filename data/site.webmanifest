@@ -8,8 +8,8 @@
   "background_color": "#ffffff",
   "icons": [
     {
-      "src": "/images/brand/mt5wl-mark.webp",
-      "sizes": "256x256",
+      "src": "/images/brand/logo-mark-dark.webp",
+      "sizes": "1024x1024",
       "type": "image/webp",
       "purpose": "any"
     }

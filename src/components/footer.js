@@ -39,7 +39,7 @@ function footer() {
       decoding="async"
       height="44"
       loading="lazy"
-      src="/images/brand/mt5wl-mark.webp"
+      src="/images/brand/logo-mark.webp"
       width="44"
     />
     <div class="main-container px-5">
@@ -48,10 +48,11 @@ function footer() {
           <div class="max-w-[306px]">
             <figure>
               <img
-                src="/images/brand/mt5wl-logo.webp"
+                src="/images/brand/logo-light.webp"
                 alt="MT5 White Label"
                 width="200"
-                height="44"
+                height="59"
+                class="h-auto w-[200px]"
                 loading="lazy"
                 decoding="async"
               />

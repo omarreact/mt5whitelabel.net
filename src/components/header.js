@@ -155,12 +155,19 @@ function headerBar(current) {
         <div>
           <a href="/index.html" ${currentAttr('/index.html', current)}
             ><figure class="hidden lg:block">
-              <img src="/images/brand/mt5wl-logo.webp" alt="MT5 White Label" width="200" height="44" decoding="async" />
+              <img
+                src="/images/brand/logo-dark.webp"
+                alt="MT5 White Label"
+                width="150"
+                height="44"
+                class="h-11 w-auto"
+                decoding="async"
+              />
             </figure>
             <figure class="block max-w-[44px] lg:hidden">
               <img
                 class="block w-full"
-                src="/images/brand/mt5wl-mark.webp"
+                src="/images/brand/logo-mark-dark.webp"
                 alt="MT5 White Label"
                 width="44"
                 height="44"
@@ -291,7 +298,7 @@ function mobileNav(current) {
           <a class="block w-full max-w-[44px]" ${currentAttr('/index.html', current)} href="/index.html"
             ><img
               class="size-full object-cover"
-              src="/images/brand/mt5wl-mark.webp"
+              src="/images/brand/logo-mark-dark.webp"
               alt="MT5 White Label"
               width="44"
               height="44"
