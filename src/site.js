@@ -9,7 +9,7 @@
 const site = {
   name: 'mt5whitelabel.net',
   // Address used for canonical and social-sharing links
-  url: 'https://mt5whitelabelnet.vercel.app',
+  url: 'https://mt5wl.vercel.app',
   description:
     'Launch a fully branded MetaTrader 5 brokerage with a complete MT5 white label: Manager and Administrator access, liquidity, CRM, risk tools, payments and ongoing support.',
 };

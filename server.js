@@ -52,6 +52,12 @@ app.get('/index.html', (req, res) => {
   res.sendFile(path.join(ROOT, 'index.html'));
 });
 
+for (const file of ['sitemap.xml', 'robots.txt']) {
+  app.get(`/${file}`, (req, res) => {
+    res.sendFile(path.join(ROOT, file));
+  });
+}
+
 app.get('/mt5whitelabel.net.html', (req, res) => {
   res.sendFile(path.join(ROOT, 'mt5whitelabel.net.html'));
 });

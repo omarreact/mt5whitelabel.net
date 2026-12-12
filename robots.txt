@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /static-html/
+Disallow: /wordpress-theme/
+
+Sitemap: https://mt5wl.vercel.app/sitemap.xml

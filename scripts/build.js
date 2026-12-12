@@ -4,6 +4,7 @@
  *
  *   src/pages/index.js     ->  index.html
  *   src/pages/<name>.js    ->  pages/<name>.html
+ *   every page             ->  sitemap.xml, plus robots.txt pointing at it
  *
  * Each page file exports its title, description and a list of sections made with the
  * components in src/components/ (hero, cardGrid, faq, cta, ...). The components return plain
@@ -24,6 +25,7 @@ const path = require('path');
 const prettier = require('prettier');
 const { layout } = require('../src/components/layout');
 const { resetIds } = require('../src/components/ids');
+const { site } = require('../src/site');
 
 const ROOT = path.join(__dirname, '..');
 const SOURCES = path.join(ROOT, 'src', 'pages');
@@ -85,6 +87,38 @@ async function main() {
     }
   }
   console.log(`build: wrote ${changed} of ${sources.length} pages`);
+
+  writeIfChanged(path.join(outDir, 'sitemap.xml'), sitemap(sources.map(outputPath)));
+  writeIfChanged(path.join(outDir, 'robots.txt'), robots());
+  console.log('build: wrote sitemap.xml and robots.txt');
+}
+
+function writeIfChanged(file, text) {
+  const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  if (text !== before) fs.writeFileSync(file, text);
+}
+
+// Lists every built page at its canonical address (the same addresses as the canonical tags).
+function sitemap(pages) {
+  const urls = pages
+    .map((page) => (page === 'index.html' ? `${site.url}/` : `${site.url}/${page}`))
+    .sort()
+    .map((url) => `  <url><loc>${url}</loc></url>`)
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+// Keeps the duplicate distribution bundles out of search results and points crawlers at the sitemap.
+function robots() {
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /static-html/',
+    'Disallow: /wordpress-theme/',
+    '',
+    `Sitemap: ${site.url}/sitemap.xml`,
+    '',
+  ].join('\n');
 }
 
 main().catch((error) => {
